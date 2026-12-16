@@ -23,6 +23,14 @@
   let renderedView = null;
   let renderedDay = null;
   let renderedLang = null;
+  let hasHistoryEntry = false;
+
+  // Tag initial history entry so Android / browser Back returns to Calendar
+  try {
+    window.history.replaceState({ view: 'calendar' }, '');
+  } catch (_) {
+    // Ignore history restrictions on file://
+  }
 
   const player = AudioMgr.createStoryPlayer((nextPlayback) => {
     state.playback = nextPlayback;
@@ -51,21 +59,50 @@
      Actions
      ------------------------------------------------------------------------ */
 
-  function openDay(day) {
+  function openDay(day, { fromHistory = false } = {}) {
     AudioMgr.unlockAudio();
+    const wasInCalendar = state.selectedDay === null;
     state.selectedDay = day;
     lastSfxKey = '';
+
+    if (fromHistory) {
+      hasHistoryEntry = true;
+    } else if (wasInCalendar) {
+      try {
+        window.history.pushState({ view: 'day', day }, '');
+        hasHistoryEntry = true;
+      } catch (_) {
+        hasHistoryEntry = false;
+      }
+    } else {
+      try {
+        window.history.replaceState({ view: 'day', day }, '');
+      } catch (_) {
+        // Ignore history restrictions
+      }
+    }
+
     const plan = Data.getDayPlan(day);
     renderStoryShell();
     player.start(plan.audio, state.lang);
   }
 
-  function goBack() {
+  function closeDayView() {
     player.stop();
-    AudioMgr.playSfx('tap');
     state.selectedDay = null;
     lastSfxKey = '';
     render();
+  }
+
+  function goBack() {
+    player.stop();
+    AudioMgr.playSfx('tap');
+    if (hasHistoryEntry) {
+      hasHistoryEntry = false;
+      window.history.back();
+    } else {
+      closeDayView();
+    }
   }
 
   function replayDay() {
@@ -478,6 +515,18 @@
     if (performance.now() < suppressClickUntil) return;
     const btn = event.target.closest('[data-action]');
     triggerAction(btn);
+  });
+
+  window.addEventListener('popstate', (event) => {
+    const next = event.state;
+    if (next && next.view === 'day' && typeof next.day === 'number') {
+      openDay(next.day, { fromHistory: true });
+    } else {
+      hasHistoryEntry = false;
+      if (state.selectedDay !== null) {
+        closeDayView();
+      }
+    }
   });
 
   document.addEventListener('keydown', (event) => {
