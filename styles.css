@@ -1,0 +1,882 @@
+/* ==========================================================================
+   Len's December Calendar — Standalone Stylesheet
+   ========================================================================== */
+
+:root {
+  --radius: 1rem;
+  --font-display: "Fredoka", "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+
+  /* Core semantic palette */
+  --background: oklch(97% 0.012 225);
+  --foreground: oklch(30% 0.06 255);
+  --card: oklch(99.5% 0.003 225);
+  --card-foreground: oklch(30% 0.06 255);
+  --primary: oklch(64% 0.15 30);
+  --primary-foreground: oklch(99% 0.005 85);
+  --secondary: oklch(48% 0.07 170);
+  --secondary-foreground: oklch(99% 0.005 85);
+  --muted: oklch(93% 0.02 225);
+  --muted-foreground: oklch(48% 0.05 250);
+  --accent: oklch(84% 0.13 88);
+  --accent-foreground: oklch(30% 0.06 255);
+  --border: oklch(42% 0.06 252);
+
+  /* Calendar cell tones */
+  --day-red: oklch(85% 0.07 25);
+  --day-green: oklch(88% 0.05 165);
+  --day-cream: oklch(93% 0.07 92);
+  --plan: oklch(96.5% 0.03 92);
+  --xmas: oklch(90% 0.06 25);
+  --gold: oklch(84% 0.13 88);
+
+  /* Illustration palette */
+  --art-ink: oklch(30% 0.06 255);
+  --art-red: oklch(68% 0.15 30);
+  --art-red-dark: oklch(55% 0.13 28);
+  --art-green: oklch(62% 0.08 162);
+  --art-green-dark: oklch(44% 0.07 172);
+  --art-gold: oklch(83% 0.13 86);
+  --art-cream: oklch(95.5% 0.03 88);
+  --art-white: oklch(99.5% 0.003 225);
+  --art-pink: oklch(86% 0.055 15);
+  --art-blue: oklch(60% 0.09 245);
+  --art-sky: oklch(88% 0.04 225);
+  --art-night: oklch(30% 0.06 260);
+  --art-snow: oklch(97.5% 0.008 230);
+  --art-snow-night: oklch(52% 0.05 255);
+  --art-grass: oklch(86% 0.055 160);
+  --art-brown: oklch(48% 0.05 55);
+  --art-wood: oklch(78% 0.06 72);
+  --art-gray: oklch(78% 0.02 240);
+  --art-orange: oklch(76% 0.12 55);
+  --art-purple: oklch(56% 0.08 345);
+  --art-lavender: oklch(84% 0.04 330);
+  --art-teal: oklch(66% 0.07 200);
+  --art-yellow: oklch(90% 0.1 95);
+  --art-cookie: oklch(76% 0.08 70);
+  --art-skin-a: oklch(86% 0.06 70);
+  --art-skin-b: oklch(90% 0.045 60);
+  --art-skin-c: oklch(62% 0.08 55);
+  --art-hair-black: oklch(27% 0.03 265);
+  --art-hair-brown: oklch(42% 0.07 50);
+  --art-hair-gray: oklch(75% 0.01 260);
+  --art-hair-white: oklch(95% 0.005 260);
+  --art-hair-auburn: oklch(55% 0.14 45);
+  --art-hair-blond: oklch(87% 0.11 92);
+  --art-shade: oklch(90% 0.025 235);
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-color: var(--border);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.5;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Main Shells
+   ========================================================================== */
+
+.calendar-shell {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 1500px;
+  padding:
+    calc(0.5rem + env(safe-area-inset-top, 0px))
+    calc(0.75rem + env(safe-area-inset-right, 0px))
+    calc(0.75rem + env(safe-area-inset-bottom, 0px))
+    calc(0.75rem + env(safe-area-inset-left, 0px));
+}
+
+.story-shell {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100dvh;
+  max-width: 1500px;
+  padding:
+    calc(0.75rem + env(safe-area-inset-top, 0px))
+    calc(0.75rem + env(safe-area-inset-right, 0px))
+    calc(0.75rem + env(safe-area-inset-bottom, 0px))
+    calc(0.75rem + env(safe-area-inset-left, 0px));
+}
+
+/* ==========================================================================
+   Calendar Header
+   ========================================================================== */
+
+.cal-header {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: clamp(7rem, 25vh, 15rem);
+  overflow: hidden;
+  border-radius: 2rem 2rem 0 0;
+  border: 2px solid var(--border);
+  background-color: var(--art-sky);
+  padding: 0 0.75rem;
+}
+
+.cal-header-art {
+  height: 100%;
+  width: 30%;
+  position: relative;
+}
+
+.cal-header-title {
+  position: relative;
+  padding-bottom: 0.25rem;
+  text-align: center;
+}
+
+.cal-header-title h1 {
+  font-size: clamp(2.5rem, 11vh, 6.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+.cal-header-title p {
+  font-size: clamp(1.5rem, 6vh, 3.5rem);
+  line-height: 1;
+}
+
+.header-sprinkle {
+  pointer-events: none;
+  position: absolute;
+}
+
+.header-ornament {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+}
+
+.header-ornament--left {
+  left: 33%;
+  height: 46%;
+}
+
+.header-ornament--right {
+  left: 71%;
+  height: 50%;
+}
+
+/* ==========================================================================
+   Weekday Row & Calendar Grid
+   ========================================================================== */
+
+.weekday-row {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 2px solid var(--border);
+}
+
+.weekday-cell {
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 0.125rem 0;
+  text-align: center;
+  font-size: clamp(0.9rem, 3vh, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: 0.025em;
+}
+
+.bg-day-red { background-color: var(--day-red); }
+.bg-day-green { background-color: var(--day-green); }
+.bg-day-cream { background-color: var(--day-cream); }
+
+.calendar-grid {
+  display: grid;
+  flex: 1 1 0%;
+  min-height: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 2px solid var(--border);
+}
+
+.grid-cell {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  background-color: var(--card);
+}
+
+/* Countdown cell */
+.countdown-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  text-align: center;
+}
+
+.countdown-tree {
+  height: 80%;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.countdown-text {
+  line-height: 1;
+}
+
+.countdown-num {
+  display: block;
+  font-size: clamp(1.75rem, 7vh, 3.5rem);
+  color: var(--primary);
+}
+
+.countdown-label {
+  display: block;
+  font-size: clamp(0.7rem, 1.9vh, 1rem);
+  color: var(--muted-foreground);
+}
+
+.countdown-xmas {
+  font-size: clamp(0.9rem, 2.6vh, 1.4rem);
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+/* Day button cells */
+.day-btn {
+  display: block;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.day-btn:active,
+.day-btn.is-pressed {
+  z-index: 10;
+  transform: scale(0.95);
+}
+
+.day-btn--plan {
+  background-color: var(--plan);
+}
+
+.day-btn--xmas {
+  background-color: var(--xmas);
+}
+
+.day-btn--today {
+  z-index: 10;
+}
+
+.day-num {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.5rem;
+  font-size: clamp(1.4rem, 4.6vh, 2.5rem);
+  line-height: 1;
+}
+
+.day-num--past {
+  opacity: 0.5;
+}
+
+.day-art-row {
+  position: absolute;
+  left: 0.375rem;
+  right: 0.375rem;
+  bottom: 0.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.day-art-row--past {
+  opacity: 0.55;
+}
+
+.day-icons {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.cell-icon {
+  height: clamp(1.75rem, 7.5vh, 4rem);
+  width: auto;
+}
+
+.cell-icon--special {
+  height: clamp(2rem, 8.2vh, 4.5rem);
+}
+
+.cell-sleep {
+  height: clamp(1.75rem, 7.5vh, 4rem);
+  width: auto;
+  flex-shrink: 0;
+}
+
+.cell-sleep--quiet {
+  height: clamp(1.5rem, 5.5vh, 3rem);
+  opacity: 0.7;
+}
+
+.today-star {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  height: 34%;
+  width: auto;
+}
+
+.done-sticker {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: flex;
+  height: 30%;
+  aspect-ratio: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 3px solid var(--border);
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.done-sticker svg {
+  height: 75%;
+  width: 75%;
+}
+
+/* Tail cell with language switcher & gifts */
+.tail-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.tail-gifts {
+  height: 88%;
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Language Toggle */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.lang-toggle--grow {
+  flex: 1 1 0%;
+}
+
+.lang-btn {
+  aspect-ratio: 3 / 2;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lang-btn:active,
+.lang-btn.is-pressed {
+  transform: scale(0.95);
+}
+
+.lang-btn--active {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.lang-btn--inactive {
+  opacity: 0.55;
+}
+
+@media (hover: hover) {
+  .lang-btn--inactive:hover {
+    opacity: 0.8;
+  }
+}
+
+.lang-btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Day Story View
+   ========================================================================== */
+
+.story-topbar,
+.story-bottombar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pill-btn {
+  display: flex;
+  height: 5rem;
+  min-width: 5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1.5rem;
+  border: 2px solid var(--border);
+  padding: 0 1.25rem;
+  font-size: 1.5rem;
+  box-shadow: 0 5px 0 var(--border);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pill-btn:active,
+.pill-btn.is-pressed {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.pill-btn svg {
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+}
+
+.pill-btn--card {
+  background-color: var(--card);
+}
+
+.pill-btn--accent {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.pill-btn--secondary {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.pill-spacer {
+  width: 5rem;
+  flex-shrink: 0;
+}
+
+.story-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.story-date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  line-height: 1;
+}
+
+.story-date-num {
+  font-size: 3.75rem;
+  color: var(--primary);
+}
+
+.story-date-weekday {
+  font-size: 1.5rem;
+  color: var(--muted-foreground);
+}
+
+.moment-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.moment-dot {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 3px solid var(--border);
+  background-color: var(--card);
+  opacity: 0.5;
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.moment-dot--active {
+  transform: scale(1.25);
+  background-color: var(--accent);
+  opacity: 1;
+}
+
+.moment-dot--done {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  opacity: 1;
+}
+
+.moment-dot svg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+/* Stage */
+.story-stage-wrap {
+  display: flex;
+  flex: 1 1 0%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.story-stage {
+  aspect-ratio: 8 / 5;
+  width: min(100cqw, 160cqh);
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 2px solid var(--border);
+  background-color: var(--card);
+}
+
+.story-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Caption area */
+.story-caption-wrap {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.story-caption {
+  text-align: center;
+  font-size: clamp(1.25rem, 3.4vh, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.sound-hint-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  border: 3px solid var(--border);
+  background-color: var(--card);
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+}
+
+.sound-hint-btn svg {
+  height: 1.75rem;
+  width: 1.75rem;
+  flex-shrink: 0;
+}
+
+.story-sleep-badge {
+  height: 4rem;
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 720px) {
+  .pill-btn {
+    height: 3.75rem;
+    min-width: 3.75rem;
+    padding: 0 0.85rem;
+    font-size: 1.1rem;
+    border-radius: 1.15rem;
+  }
+
+  .pill-btn svg {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  .story-date-num {
+    font-size: 2.5rem;
+  }
+
+  .story-date-weekday {
+    font-size: 1.1rem;
+  }
+
+  .moment-dot {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+
+  .moment-dot svg {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  .lang-btn {
+    height: 2.4rem;
+  }
+
+  .story-topbar {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .story-bottombar {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .story-caption-wrap {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+/* ==========================================================================
+   Animations (exact match to original keyframes)
+   ========================================================================== */
+
+.a-bob,
+.a-bounce,
+.a-wave,
+.a-twinkle,
+.a-spin,
+.a-pop,
+.a-sway,
+.a-glow,
+.a-float,
+.a-fall {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.a-bob {
+  animation: 2.4s ease-in-out infinite a-bob;
+}
+
+.a-bounce {
+  transform-origin: bottom;
+  animation: 0.9s ease-in-out infinite a-bounce;
+}
+
+.a-wave {
+  transform-origin: 0 100%;
+  animation: 0.7s ease-in-out infinite alternate a-wave;
+}
+
+.a-twinkle {
+  animation: 1.4s ease-in-out infinite a-twinkle;
+}
+
+.a-spin {
+  animation: 14s linear infinite a-spin;
+}
+
+.a-spin-fast {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: 0.9s linear infinite a-spin;
+}
+
+.a-pop {
+  animation: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both a-pop;
+}
+
+.a-sway {
+  transform-origin: bottom;
+  animation: 3s ease-in-out infinite alternate a-sway;
+}
+
+.a-glow {
+  animation: 1.2s ease-in-out infinite alternate a-glow;
+}
+
+.a-float {
+  animation: 2.6s ease-out infinite a-float;
+}
+
+.a-fall {
+  animation: 4s linear infinite a-fall;
+}
+
+.a-drift {
+  animation: 26s linear infinite a-drift;
+}
+
+.a-drift-fast {
+  animation: 7s linear infinite a-drift;
+}
+
+.a-enter-left {
+  animation: 2.2s cubic-bezier(0.22, 1, 0.36, 1) both a-enter-left;
+}
+
+.a-enter-right {
+  animation: 2.2s cubic-bezier(0.22, 1, 0.36, 1) both a-enter-right;
+}
+
+.a-rise {
+  animation: 2s ease-out both a-rise;
+}
+
+.a-fade-in {
+  animation: 0.5s ease-out both a-fade-in;
+}
+
+.a-today {
+  animation: 1.6s ease-in-out infinite alternate a-today;
+}
+
+@keyframes a-bob {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes a-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-14px) scale(0.97, 1.04); }
+}
+
+@keyframes a-wave {
+  0% { transform: rotate(-12deg); }
+  100% { transform: rotate(22deg); }
+}
+
+@keyframes a-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+@keyframes a-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes a-pop {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes a-sway {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+
+@keyframes a-glow {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes a-float {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.15); }
+}
+
+@keyframes a-fall {
+  0% { transform: translateY(-60px); }
+  100% { transform: translateY(560px); }
+}
+
+@keyframes a-drift {
+  0% { transform: translate(900px); }
+  100% { transform: translate(-900px); }
+}
+
+@keyframes a-enter-left {
+  0% { transform: translate(-700px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes a-enter-right {
+  0% { transform: translate(700px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes a-rise {
+  0% { transform: translateY(120px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes a-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes a-today {
+  0% {
+    box-shadow: inset 0 0 0 5px var(--gold), 0 0 0 0 color-mix(in oklab, var(--gold) 70%, transparent);
+  }
+  100% {
+    box-shadow: inset 0 0 0 5px var(--gold), 0 0 22px 8px color-mix(in oklab, var(--gold) 70%, transparent);
+  }
+}

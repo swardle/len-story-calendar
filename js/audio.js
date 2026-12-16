@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Web Audio Sound Effects & Cue-Synced Voiceover Player
+   ========================================================================== */
+
+window.CalendarAudio = (function () {
+  const { AUDIO_CUES } = window.CalendarData;
+  const FALLBACK_STEP_SECONDS = 4.5;
+
+  let ctx = null;
+
+  function unlockAudio() {
+    if (typeof window === 'undefined') return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+  }
+
+  function tone(freq, delay, duration, opts = {}) {
+    if (!ctx) return;
+    const start = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = opts.wave || 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+    if (opts.to) {
+      osc.frequency.exponentialRampToValueAtTime(opts.to, start + duration);
+    }
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(opts.gain ?? 0.07, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.05);
+  }
+
+  function noise(delay, duration, fromFreq, toFreq, peakGain = 0.06) {
+    if (!ctx) return;
+    const start = ctx.currentTime + delay;
+    const sampleCount = Math.ceil(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(fromFreq, start);
+    filter.frequency.exponentialRampToValueAtTime(toFreq, start + duration);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(peakGain, start + duration * 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+    src.connect(filter).connect(gain).connect(ctx.destination);
+    src.start(start);
+  }
+
+  function arpeggio(notes, spacing = 0.14, wave = 'triangle') {
+    notes.forEach((freq, i) => tone(freq, i * spacing, 0.5, { wave }));
+  }
+
+  const SFX = {
+    tap: () => tone(660, 0, 0.14, { to: 990, gain: 0.09 }),
+    wake: () => arpeggio([523, 659, 784]),
+    sleep: () => arpeggio([659, 523, 392], 0.32, 'sine'),
+    school: () => {
+      tone(784, 0, 0.7, { gain: 0.06 });
+      tone(622, 0.45, 0.9, { gain: 0.06 });
+    },
+    planeGo: () => noise(0, 1.8, 300, 2400),
+    planeHome: () => noise(0, 1.8, 2400, 300),
+    visitGrandparents: () => arpeggio([523, 784, 1047]),
+    dinner: () => {
+      tone(2093, 0, 0.25, { gain: 0.04 });
+      tone(2349, 0.3, 0.25, { gain: 0.04 });
+    },
+    breakfast: () => {
+      tone(2093, 0, 0.25, { gain: 0.04 });
+      tone(1760, 0.3, 0.25, { gain: 0.04 });
+    },
+    cookies: () => {
+      tone(1568, 0.3, 1.2, { gain: 0.07 });
+      tone(2093, 0.3, 1.2, { gain: 0.03 });
+    },
+    christmas: () => arpeggio([1047, 1319, 1568, 2093, 1568, 2093], 0.12),
+    lights: () => arpeggio([1319, 1568, 2093, 2637], 0.16, 'sine'),
+    party: () => {
+      noise(0, 0.12, 1800, 600, 0.09);
+      arpeggio([523, 659, 784, 1047], 0.1);
+    },
+    train: () => {
+      for (const t of [0, 0.4]) {
+        tone(740, t, 0.3, { gain: 0.05 });
+        tone(932, t, 0.3, { gain: 0.05 });
+      }
+      for (const t of [0.9, 1.15, 1.4, 1.65]) {
+        noise(t, 0.16, 900, 500, 0.05);
+      }
+    },
+    games: () => {
+      for (const t of [0, 0.09, 0.18]) {
+        noise(t, 0.06, 2500, 1500, 0.06);
+      }
+      tone(880, 0.32, 0.2, { gain: 0.06 });
+    },
+    play: () => tone(300, 0, 0.3, { to: 640, gain: 0.07 }),
+  };
+
+  function playSfx(name) {
+    if (!ctx || !SFX[name]) return;
+    try {
+      SFX[name]();
+    } catch (_) {
+      // Ignore audio errors
+    }
+  }
+
+  function createStoryPlayer(onStateChange) {
+    let audioEl = null;
+    let runId = 0;
+    let rafId = 0;
+    let timers = [];
+    let currentCues = [FALLBACK_STEP_SECONDS, FALLBACK_STEP_SECONDS * 2];
+    let state = { step: 0, done: false, silent: false, run: 0 };
+
+    function setState(patch) {
+      const next = typeof patch === 'function' ? patch(state) : { ...state, ...patch };
+      const changed =
+        next.step !== state.step ||
+        next.done !== state.done ||
+        next.silent !== state.silent ||
+        next.run !== state.run;
+      state = next;
+      if (changed) onStateChange(state);
+    }
+
+    function stop() {
+      runId += 1;
+      cancelAnimationFrame(rafId);
+      timers.forEach((id) => window.clearTimeout(id));
+      timers = [];
+      if (audioEl) {
+        audioEl.onended = null;
+        audioEl.onerror = null;
+        audioEl.pause();
+      }
+    }
+
+    function start(audioKey, lang) {
+      stop();
+      const myRun = runId;
+      const trackKey = `${lang}/${audioKey}`;
+      const cueInfo = AUDIO_CUES[trackKey];
+      const cue1 = cueInfo ? cueInfo.cues[0] : FALLBACK_STEP_SECONDS;
+      const cue2 = cueInfo ? cueInfo.cues[1] : FALLBACK_STEP_SECONDS * 2;
+      currentCues = [cue1, cue2];
+
+      setState({ step: 0, done: false, silent: false, run: myRun });
+
+      let fellBack = false;
+      function fallbackToTimer() {
+        if (fellBack || myRun !== runId) return;
+        fellBack = true;
+        cancelAnimationFrame(rafId);
+        setState((prev) => ({ ...prev, silent: true }));
+        timers = [
+          window.setTimeout(() => {
+            if (myRun === runId) setState((prev) => ({ ...prev, step: 1 }));
+          }, FALLBACK_STEP_SECONDS * 1000),
+          window.setTimeout(() => {
+            if (myRun === runId) setState((prev) => ({ ...prev, step: 2 }));
+          }, FALLBACK_STEP_SECONDS * 2000),
+          window.setTimeout(() => {
+            if (myRun === runId) setState((prev) => ({ ...prev, done: true }));
+          }, FALLBACK_STEP_SECONDS * 3000),
+        ];
+      }
+
+      if (!audioEl) {
+        audioEl = new Audio();
+        audioEl.preload = 'auto';
+        audioEl.setAttribute('playsinline', '');
+      }
+
+      function tick() {
+        if (myRun !== runId) return;
+        const t = audioEl.currentTime;
+        const nextStep = t >= cue2 ? 2 : t >= cue1 ? 1 : 0;
+        if (state.step !== nextStep) {
+          setState((prev) => ({ ...prev, step: nextStep }));
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      audioEl.onended = () => {
+        if (myRun !== runId) return;
+        cancelAnimationFrame(rafId);
+        setState((prev) => ({ ...prev, step: 2, done: true }));
+      };
+      audioEl.onerror = fallbackToTimer;
+
+      const nextSrc = `audio/${trackKey}.mp3`;
+      const sameTrack = audioEl.getAttribute('src') === nextSrc;
+      if (sameTrack) {
+        try {
+          if (audioEl.readyState > 0) audioEl.currentTime = 0;
+        } catch (_) {
+          // iOS Safari can reject currentTime before metadata loads
+        }
+      } else {
+        audioEl.src = nextSrc;
+      }
+
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (myRun === runId) {
+              rafId = requestAnimationFrame(tick);
+            }
+          })
+          .catch(fallbackToTimer);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function jumpToStep(stepIndex) {
+      const clamped = Math.max(0, Math.min(2, stepIndex));
+      if (audioEl && !state.silent && audioEl.readyState > 0) {
+        const targetTime = clamped === 0 ? 0 : clamped === 1 ? currentCues[0] + 0.05 : currentCues[1] + 0.05;
+        try {
+          audioEl.currentTime = Math.min(targetTime, Number.isFinite(audioEl.duration) ? Math.max(0, audioEl.duration - 0.1) : targetTime);
+          if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+          }
+        } catch (_) {
+          // Ignore seek errors on unloaded media
+        }
+      } else if (state.silent) {
+        timers.forEach((id) => window.clearTimeout(id));
+        timers = [];
+      }
+      setState((prev) => ({ ...prev, step: clamped, done: clamped === 2 && prev.done }));
+    }
+
+    return {
+      start,
+      stop,
+      jumpToStep,
+      getState: () => state,
+    };
+  }
+
+  return {
+    unlockAudio,
+    playSfx,
+    createStoryPlayer,
+  };
+})();
