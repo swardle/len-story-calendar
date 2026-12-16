@@ -25,9 +25,11 @@
   let renderedLang = null;
   let hasHistoryEntry = false;
 
-  // Tag initial history entry so Android / browser Back returns to Calendar
+  const baseUrl = window.location.pathname + window.location.search;
+
+  // Tag initial history entry so Android / browser / trackpad Back returns to Calendar
   try {
-    window.history.replaceState({ view: 'calendar' }, '');
+    window.history.replaceState({ view: 'calendar' }, '', baseUrl);
   } catch (_) {
     // Ignore history restrictions on file://
   }
@@ -69,14 +71,14 @@
       hasHistoryEntry = true;
     } else if (wasInCalendar) {
       try {
-        window.history.pushState({ view: 'day', day }, '');
+        window.history.pushState({ view: 'day', day }, '', `${baseUrl}#day-${day}`);
         hasHistoryEntry = true;
       } catch (_) {
         hasHistoryEntry = false;
       }
     } else {
       try {
-        window.history.replaceState({ view: 'day', day }, '');
+        window.history.replaceState({ view: 'day', day }, '', `${baseUrl}#day-${day}`);
       } catch (_) {
         // Ignore history restrictions
       }
@@ -531,11 +533,12 @@
 
   document.addEventListener('keydown', (event) => {
     if (state.selectedDay === null) return;
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' || event.key === 'BrowserBack') {
+      event.preventDefault();
       goBack();
-    } else if (event.key === 'ArrowRight') {
+    } else if (event.key === 'ArrowRight' && !event.altKey) {
       nextDay();
-    } else if (event.key === 'ArrowLeft') {
+    } else if (event.key === 'ArrowLeft' && !event.altKey) {
       prevDay();
     } else if (event.key === 'r' || event.key === 'R') {
       replayDay();

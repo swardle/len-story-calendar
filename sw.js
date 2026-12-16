@@ -4,7 +4,7 @@
    with HTTP Range support so cached MP3s play offline on iOS Safari & Chrome.
    ========================================================================== */
 
-const CACHE_NAME = 'len-calendar-v3';
+const CACHE_NAME = 'len-calendar-v4';
 
 const CORE_ASSETS = [
   './',
@@ -154,7 +154,31 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static app & audio assets: cache-first, falling back to network and updating cache
+  // Code & manifest assets: network-first so updates apply immediately, with offline cache fallback
+  const isCodeAsset =
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.webmanifest');
+
+  if (isCodeAsset) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const network = await fetch(request);
+          if (network && network.ok) {
+            cache.put(request, network.clone());
+          }
+          return network;
+        } catch (_) {
+          return (await cache.match(request)) || Response.error();
+        }
+      })
+    );
+    return;
+  }
+
+  // Media & icon assets (MP3s, PNGs, SVGs): cache-first for fast offline playback
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);
