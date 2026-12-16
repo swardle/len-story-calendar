@@ -37,6 +37,26 @@ window.CalendarData = (function () {
   };
 
   const SPECIAL_DAYS = {
+    16: {
+      audio: 'dec-16',
+      icons: ['backpack'],
+      sleep: 'home',
+      steps: [
+        step('wake', 'home', 'Good morning, Len!', 'おはよう、レンくん！'),
+        step(
+          'school',
+          'home',
+          'Today is a normal school day, where you will get to play with your friends at school.',
+          'きょうは ふつうの ほいくえんの ひだよ。ほいくえんで おともだちと あそべるよ！'
+        ),
+        step(
+          'sleep',
+          'home',
+          'At night, Len sleeps at home. Good night!',
+          'よるは、おうちで ねんね。おやすみ！'
+        ),
+      ],
+    },
     17: {
       audio: 'dec-17',
       icons: ['backpack'],

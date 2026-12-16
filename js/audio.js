@@ -132,6 +132,9 @@ window.CalendarAudio = (function () {
     let rafId = 0;
     let timers = [];
     let currentCues = [FALLBACK_STEP_SECONDS, FALLBACK_STEP_SECONDS * 2];
+    let currentTexts = null;
+    let currentLang = 'en';
+    let usingSpeech = false;
     let state = { step: 0, done: false, silent: false, run: 0 };
 
     function setState(patch) {
@@ -145,11 +148,23 @@ window.CalendarAudio = (function () {
       if (changed) onStateChange(state);
     }
 
+    function cancelSpeech() {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (_) {
+          // Ignore speech cancellation errors
+        }
+      }
+    }
+
     function stop() {
       runId += 1;
+      usingSpeech = false;
       cancelAnimationFrame(rafId);
       timers.forEach((id) => window.clearTimeout(id));
       timers = [];
+      cancelSpeech();
       if (audioEl) {
         audioEl.onended = null;
         audioEl.onerror = null;
@@ -157,7 +172,7 @@ window.CalendarAudio = (function () {
       }
     }
 
-    function start(audioKey, lang) {
+    function start(audioKey, lang, stepTexts = null) {
       stop();
       const myRun = runId;
       const trackKey = `${lang}/${audioKey}`;
@@ -165,26 +180,98 @@ window.CalendarAudio = (function () {
       const cue1 = cueInfo ? cueInfo.cues[0] : FALLBACK_STEP_SECONDS;
       const cue2 = cueInfo ? cueInfo.cues[1] : FALLBACK_STEP_SECONDS * 2;
       currentCues = [cue1, cue2];
+      currentTexts = stepTexts;
+      currentLang = lang;
 
       setState({ step: 0, done: false, silent: false, run: myRun });
 
       let fellBack = false;
+
+      function startSilentTimer(fromStep = 0) {
+        timers.forEach((id) => window.clearTimeout(id));
+        timers = [];
+        usingSpeech = false;
+        setState((prev) => ({ ...prev, step: fromStep, silent: true }));
+        let delayIdx = 1;
+        for (let s = fromStep + 1; s <= 2; s++) {
+          const stepNum = s;
+          timers.push(
+            window.setTimeout(() => {
+              if (myRun === runId) setState((prev) => ({ ...prev, step: stepNum }));
+            }, FALLBACK_STEP_SECONDS * 1000 * delayIdx)
+          );
+          delayIdx += 1;
+        }
+        timers.push(
+          window.setTimeout(() => {
+            if (myRun === runId) setState((prev) => ({ ...prev, done: true }));
+          }, FALLBACK_STEP_SECONDS * 1000 * delayIdx)
+        );
+      }
+
+      function speakStep(stepIdx) {
+        if (myRun !== runId || !currentTexts || !currentTexts[stepIdx]) return;
+        cancelSpeech();
+        usingSpeech = true;
+        setState((prev) => ({ ...prev, step: stepIdx, silent: false }));
+
+        try {
+          const utter = new SpeechSynthesisUtterance(currentTexts[stepIdx]);
+          utter.lang = currentLang === 'ja' ? 'ja-JP' : 'en-US';
+          utter.rate = 0.92;
+          utter.pitch = 1.05;
+
+          let finished = false;
+          const safetyTimer = window.setTimeout(() => {
+            if (!finished && myRun === runId) {
+              finished = true;
+              startSilentTimer(stepIdx);
+            }
+          }, 10000);
+          timers.push(safetyTimer);
+
+          utter.onend = () => {
+            if (finished || myRun !== runId) return;
+            finished = true;
+            window.clearTimeout(safetyTimer);
+            if (stepIdx < 2) {
+              timers.push(
+                window.setTimeout(() => {
+                  if (myRun === runId) speakStep(stepIdx + 1);
+                }, 450)
+              );
+            } else {
+              setState((prev) => ({ ...prev, step: 2, done: true }));
+            }
+          };
+
+          utter.onerror = () => {
+            if (finished || myRun !== runId) return;
+            finished = true;
+            window.clearTimeout(safetyTimer);
+            startSilentTimer(stepIdx);
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          startSilentTimer(stepIdx);
+        }
+      }
+
       function fallbackToTimer() {
         if (fellBack || myRun !== runId) return;
         fellBack = true;
         cancelAnimationFrame(rafId);
-        setState((prev) => ({ ...prev, silent: true }));
-        timers = [
-          window.setTimeout(() => {
-            if (myRun === runId) setState((prev) => ({ ...prev, step: 1 }));
-          }, FALLBACK_STEP_SECONDS * 1000),
-          window.setTimeout(() => {
-            if (myRun === runId) setState((prev) => ({ ...prev, step: 2 }));
-          }, FALLBACK_STEP_SECONDS * 2000),
-          window.setTimeout(() => {
-            if (myRun === runId) setState((prev) => ({ ...prev, done: true }));
-          }, FALLBACK_STEP_SECONDS * 3000),
-        ];
+        if (
+          currentTexts &&
+          typeof window !== 'undefined' &&
+          'speechSynthesis' in window &&
+          typeof SpeechSynthesisUtterance !== 'undefined'
+        ) {
+          speakStep(0);
+        } else {
+          startSilentTimer(0);
+        }
       }
 
       if (!audioEl) {
@@ -238,7 +325,22 @@ window.CalendarAudio = (function () {
 
     function jumpToStep(stepIndex) {
       const clamped = Math.max(0, Math.min(2, stepIndex));
-      if (audioEl && !state.silent && audioEl.readyState > 0) {
+      if (usingSpeech) {
+        timers.forEach((id) => window.clearTimeout(id));
+        timers = [];
+        cancelSpeech();
+        if (currentTexts && currentTexts[clamped] && 'speechSynthesis' in window) {
+          try {
+            const utter = new SpeechSynthesisUtterance(currentTexts[clamped]);
+            utter.lang = currentLang === 'ja' ? 'ja-JP' : 'en-US';
+            utter.rate = 0.92;
+            utter.pitch = 1.05;
+            window.speechSynthesis.speak(utter);
+          } catch (_) {
+            // Ignore speech error
+          }
+        }
+      } else if (audioEl && !state.silent && audioEl.readyState > 0) {
         const targetTime = clamped === 0 ? 0 : clamped === 1 ? currentCues[0] + 0.05 : currentCues[1] + 0.05;
         try {
           audioEl.currentTime = Math.min(targetTime, Number.isFinite(audioEl.duration) ? Math.max(0, audioEl.duration - 0.1) : targetTime);

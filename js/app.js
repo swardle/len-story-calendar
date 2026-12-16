@@ -84,7 +84,7 @@
 
     const plan = Data.getDayPlan(day);
     renderStoryShell();
-    player.start(plan.audio, state.lang);
+    player.start(plan.audio, state.lang, plan.steps.map((s) => s.text[state.lang]));
   }
 
   function closeDayView() {
@@ -109,7 +109,7 @@
     if (state.selectedDay === null) return;
     AudioMgr.unlockAudio();
     const plan = Data.getDayPlan(state.selectedDay);
-    player.start(plan.audio, state.lang);
+    player.start(plan.audio, state.lang, plan.steps.map((s) => s.text[state.lang]));
   }
 
   function nextDay() {
@@ -133,7 +133,7 @@
       lastSfxKey = '';
       const plan = Data.getDayPlan(state.selectedDay);
       renderStoryShell();
-      player.start(plan.audio, newLang);
+      player.start(plan.audio, newLang, plan.steps.map((s) => s.text[newLang]));
     }
   }
 
