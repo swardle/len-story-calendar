@@ -444,9 +444,10 @@ window.CalendarData = (function () {
     },
     2: {
       audio: 'jan-02',
-      icons: ['kagamimochi', 'balloon'],
+      icons: ['kadomatsu', 'balloon'],
       sleep: 'home',
       special: true,
+      party: true,
       steps: [
         step(
           'wake',

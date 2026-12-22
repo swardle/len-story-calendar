@@ -245,14 +245,18 @@
     const weekday = Data.getWeekdayIndex(day, monthId); // 0=Mon..4=Fri, 5=Sat, 6=Sun
     const hasIcons = plan.icons.length > 0;
     const placeName = Data.getPlaceName(state.lang, plan.sleep);
+    const isJanuary = monthId === '2027-01';
+    const showSleepBadge = !isJanuary || !hasIcons;
 
     const ariaLabel = `${t.openDay(day, monthId)}${status === 'today' ? `, ${t.today}` : ''}. ${t.sleepAt}: ${placeName}`;
 
     const btnClasses = ['grid-cell', 'day-btn'];
-    if (weekday === 4) btnClasses.push('day-btn--fri');
+    if (weekday === 0 && isJanuary && hasIcons) btnClasses.push('day-btn--mon');
+    else if (weekday === 4) btnClasses.push('day-btn--fri');
     else if (weekday === 5) btnClasses.push('day-btn--sat');
     else if (weekday === 6) btnClasses.push('day-btn--sun');
-    if (plan.special) btnClasses.push('day-btn--xmas');
+    if (plan.party) btnClasses.push('day-btn--party');
+    else if (plan.special) btnClasses.push('day-btn--xmas');
     else if (hasIcons) {
       btnClasses.push('day-btn--plan');
       if (monthId === '2026-12') btnClasses.push('day-btn--dec-plan');
@@ -263,10 +267,9 @@
       .map((id) => Art.renderCellIcon(id, plan.special ? 'cell-icon cell-icon--special' : 'cell-icon'))
       .join('');
 
-    const sleepHtml = Art.renderSleepBadge(
-      plan.sleep,
-      hasIcons ? 'cell-sleep' : 'cell-sleep cell-sleep--quiet'
-    );
+    const sleepHtml = showSleepBadge
+      ? Art.renderSleepBadge(plan.sleep, hasIcons ? 'cell-sleep' : 'cell-sleep cell-sleep--quiet')
+      : '';
 
     let badgeHtml = '';
     if (status === 'today') {
@@ -278,6 +281,11 @@
       </span>`;
     }
 
+    const artRowClasses = ['day-art-row'];
+    if (status === 'past') artRowClasses.push('day-art-row--past');
+    if (!showSleepBadge) artRowClasses.push('day-art-row--icons-only');
+    if (isJanuary && !hasIcons) artRowClasses.push('day-art-row--home-only');
+
     return `<button
       type="button"
       class="${btnClasses.join(' ')}"
@@ -287,7 +295,7 @@
       ${status === 'today' ? 'aria-current="date"' : ''}
     >
       <span class="day-num${status === 'past' ? ' day-num--past' : ''}">${day}</span>
-      <span class="day-art-row${status === 'past' ? ' day-art-row--past' : ''}">
+      <span class="${artRowClasses.join(' ')}">
         <span class="day-icons">${iconsHtml}</span>
         ${sleepHtml}
       </span>

@@ -669,9 +669,9 @@ window.CalendarArt = (function () {
   function svgPhoneIcon() {
     return `<g>
       <rect x="-24" y="-66" width="48" height="66" rx="11" fill="${C_PAL.blue}" stroke="none"/>
-      <rect x="-18" y="-56" width="36" height="44" rx="5" fill="${C_PAL.yellow}" stroke="none"/>
+      <rect x="-18" y="-56" width="36" height="44" rx="5" fill="${C_PAL.white}" stroke="none"/>
       <circle cx="0" cy="-6" r="3" fill="${C_PAL.white}"/>
-      <g transform="translate(0 -34) scale(0.75)">${svgHeart(C_PAL.red)}</g>
+      <g transform="translate(0 -34) scale(0.88)">${svgMapleLeaf(C_PAL.red)}</g>
       <path d="M28,-54 Q36,-46 28,-38" fill="none" stroke="${C_PAL.gold}" stroke-width="4" stroke-linecap="round"/>
       <path d="M34,-60 Q45,-46 34,-32" fill="none" stroke="${C_PAL.gold}" stroke-width="4" stroke-linecap="round"/>
     </g>`;
@@ -1354,6 +1354,8 @@ window.CalendarArt = (function () {
     train: { box: '-12 -142 204 146', render: () => svgTrain() },
     dice: { box: '-24 -24 48 48', render: () => svgDie() },
     kagamimochi: { box: '-46 -112 92 116', render: () => svgKagamimochi() },
+    kadomatsu: { box: '-44 -146 88 150', render: () => svgKadomatsu() },
+    daruma: { box: '-38 -76 76 80', render: () => svgDaruma() },
     jpSchool: { box: '-44 -66 88 70', render: () => svgJpSchoolBadge() },
     abc: { box: '-44 -60 88 64', render: () => svgAbcBadge() },
     phone: { box: '-30 -72 80 76', render: () => svgPhoneIcon() },

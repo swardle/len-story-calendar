@@ -28,10 +28,12 @@
   --day-weekday-hdr: oklch(92% 0.05 92);
   --day-sat-hdr: oklch(86% 0.055 225);
   --day-sun-hdr: oklch(87% 0.065 22);
-  --plan: oklch(96.5% 0.038 92);
-  --day-sat-bg: oklch(93.5% 0.035 220);
-  --day-sun-bg: oklch(98.5% 0.014 20);
-  --xmas: oklch(90% 0.06 25);
+  --plan: oklch(96.2% 0.042 92);
+  --day-mon-bg: oklch(93.5% 0.042 295);
+  --day-sat-bg: oklch(92.5% 0.045 225);
+  --day-sun-bg: oklch(95.5% 0.032 18);
+  --xmas: oklch(91% 0.055 20);
+  --party-bg: linear-gradient(155deg, oklch(84% 0.11 26) 0%, oklch(91% 0.12 78) 100%);
   --gold: oklch(84% 0.13 88);
 
   /* Illustration palette */
@@ -403,6 +405,10 @@ button:focus-visible {
   background-color: var(--plan);
 }
 
+.day-btn--mon {
+  background-color: var(--day-mon-bg);
+}
+
 .day-btn--sat {
   background-color: var(--day-sat-bg);
 }
@@ -416,7 +422,7 @@ button:focus-visible {
 }
 
 .day-btn--sun {
-  background-color: var(--day-sat-bg);
+  background-color: var(--day-sun-bg);
 }
 
 .day-btn--sun.day-btn--dec-plan {
@@ -429,6 +435,15 @@ button:focus-visible {
 
 .day-btn--xmas {
   background-color: var(--xmas);
+}
+
+.day-btn--party {
+  background: var(--party-bg);
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+.day-btn--party .day-num {
+  color: var(--art-red-dark);
 }
 
 .day-btn--today {
@@ -456,6 +471,41 @@ button:focus-visible {
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.25rem;
+}
+
+.day-art-row--icons-only,
+.day-art-row--home-only {
+  top: 26%;
+  bottom: 0.3rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.day-art-row--icons-only .day-icons {
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.day-art-row--icons-only .cell-icon {
+  height: clamp(2.1rem, 9vh, 4.6rem);
+}
+
+.day-art-row--icons-only .day-icons:has(> :nth-child(2)) .cell-icon {
+  height: clamp(1.8rem, 7.6vh, 3.8rem);
+}
+
+.day-art-row--icons-only .cell-icon--special {
+  height: clamp(2.3rem, 9.5vh, 5rem);
+}
+
+.day-art-row--icons-only .day-icons:has(> :nth-child(2)) .cell-icon--special {
+  height: clamp(1.95rem, 8.2vh, 4.2rem);
+}
+
+.day-art-row--home-only .cell-sleep--quiet {
+  height: clamp(2rem, 8vh, 4rem);
+  opacity: 0.9;
 }
 
 .day-art-row--past {
@@ -936,6 +986,42 @@ button:focus-visible {
 
   .cell-sleep--quiet {
     height: clamp(1.45rem, 7vw, 2.1rem);
+  }
+
+  .day-art-row--icons-only,
+  .day-art-row--home-only {
+    top: 24%;
+    bottom: 0.25rem;
+    justify-content: center;
+  }
+
+  .day-art-row--icons-only .cell-icon {
+    height: clamp(1.9rem, 9.5vw, 2.75rem);
+  }
+
+  .day-art-row--icons-only .day-icons:has(> :nth-child(2)) {
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .day-art-row--icons-only .day-icons:has(> :nth-child(2)) .cell-icon {
+    height: clamp(1.4rem, 7vw, 2.05rem);
+    max-width: 90%;
+  }
+
+  .day-btn--party .day-art-row--icons-only .day-icons:has(> :nth-child(2)) {
+    flex-direction: row;
+    gap: 0.1rem;
+  }
+
+  .day-btn--party .day-art-row--icons-only .day-icons:has(> :nth-child(2)) .cell-icon--special {
+    height: clamp(1.85rem, 9.2vw, 2.65rem);
+    max-width: 48%;
+  }
+
+  .day-art-row--home-only .cell-sleep--quiet {
+    height: clamp(1.75rem, 8.8vw, 2.5rem);
+    opacity: 0.9;
   }
 
   .lead-cell,
