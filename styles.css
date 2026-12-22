@@ -407,15 +407,19 @@ button:focus-visible {
   background-color: var(--day-sat-bg);
 }
 
+.day-btn--sat.day-btn--dec-plan {
+  background-color: var(--plan);
+}
+
 .day-btn--sat .day-num {
   color: var(--art-blue);
 }
 
 .day-btn--sun {
-  background-color: var(--day-sun-bg);
+  background-color: var(--day-sat-bg);
 }
 
-.day-btn--sun.day-btn--plan {
+.day-btn--sun.day-btn--dec-plan {
   background-color: var(--plan);
 }
 

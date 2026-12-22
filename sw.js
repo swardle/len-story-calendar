@@ -4,21 +4,21 @@
    with HTTP Range support so cached MP3s play offline on iOS Safari & Chrome.
    ========================================================================== */
 
-const CACHE_NAME = 'len-calendar-v9';
+const CACHE_NAME = 'len-calendar-v10';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=9',
+  './styles.css?v=10',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './js/data.js?v=9',
-  './js/art.js?v=9',
-  './js/audio.js?v=9',
-  './js/app.js?v=9',
+  './js/data.js?v=10',
+  './js/art.js?v=10',
+  './js/audio.js?v=10',
+  './js/app.js?v=10',
 ];
 
 const AUDIO_CLIPS = [
@@ -142,13 +142,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: cache-first with fallback to cached index.html
+  // Navigation requests: network-first (revalidating HTTP cache) with offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached = (await cache.match('./index.html')) || (await cache.match('./'));
         try {
-          const network = await fetch(request);
+          const network = await fetch(request, { cache: 'no-cache' });
           if (network && network.ok) {
             cache.put('./index.html', network.clone());
           }
@@ -161,7 +161,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Code & manifest assets: network-first so updates apply immediately, with offline cache fallback
+  // Code & manifest assets: network-first (revalidating HTTP cache) with offline fallback
   const isCodeAsset =
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.css') ||
@@ -172,7 +172,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         try {
-          const network = await fetch(request);
+          const network = await fetch(request, { cache: 'no-cache' });
           if (network && network.ok) {
             cache.put(request, network.clone());
           }

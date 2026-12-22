@@ -253,7 +253,10 @@
     else if (weekday === 5) btnClasses.push('day-btn--sat');
     else if (weekday === 6) btnClasses.push('day-btn--sun');
     if (plan.special) btnClasses.push('day-btn--xmas');
-    else if (hasIcons) btnClasses.push('day-btn--plan');
+    else if (hasIcons) {
+      btnClasses.push('day-btn--plan');
+      if (monthId === '2026-12') btnClasses.push('day-btn--dec-plan');
+    }
     if (status === 'today') btnClasses.push('day-btn--today', 'a-today');
 
     const iconsHtml = plan.icons
@@ -735,7 +738,7 @@
     });
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js')
+        .register('./sw.js', { updateViaCache: 'none' })
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
