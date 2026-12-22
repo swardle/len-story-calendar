@@ -6,8 +6,17 @@ window.CalendarData = (function () {
   const YEAR = 2026;
   const LANG_STORAGE_KEY = 'len-calendar-lang';
 
-  function step(scene, place, en, ja) {
-    return { scene, place, text: { en, ja } };
+  const MONTHS = [
+    { id: '2026-12', year: 2026, month: 11, daysInMonth: 31, theme: 'december' },
+    { id: '2027-01', year: 2027, month: 0, daysInMonth: 31, theme: 'january' },
+  ];
+
+  const DEFAULT_MONTH_ID = '2026-12';
+
+  function step(scene, place, en, ja, moment) {
+    const entry = { scene, place, text: { en, ja } };
+    if (moment) entry.moment = moment;
+    return entry;
   }
 
   const DEFAULT_DAY = {
@@ -320,18 +329,206 @@ window.CalendarData = (function () {
     },
   };
 
+  const JAN_DAYCARE_DAY = {
+    audio: 'jan-daycare',
+    icons: ['backpack'],
+    sleep: 'home',
+    steps: [
+      step('wake', 'home', "Good morning, Len! It's a daycare day!", 'おはよう、レンくん！ほいくえんの ひだよ！', 'morning'),
+      step(
+        'school',
+        'home',
+        'Len goes to regular daycare and plays with his friends!',
+        'いつもの ほいくえんに いって、おともだちと いっぱい あそぶよ！',
+        'daytime'
+      ),
+      step(
+        'sleep',
+        'home',
+        'At night, Len sleeps in his own bed. Good night!',
+        'よるは、じぶんの ベッドで ねんね。おやすみ！',
+        'night'
+      ),
+    ],
+  };
+
+  const JAN_MONDAY_DAY = {
+    audio: 'jan-mon',
+    icons: ['backpack', 'phone'],
+    sleep: 'home',
+    steps: [
+      step('wake', 'home', "Good morning, Len! It's a daycare day!", 'おはよう、レンくん！ほいくえんの ひだよ！', 'morning'),
+      step(
+        'school',
+        'home',
+        'Len goes to regular daycare and plays with his friends!',
+        'いつもの ほいくえんに いって、おともだちと いっぱい あそぶよ！',
+        'daytime'
+      ),
+      step(
+        'phoneCall',
+        'home',
+        'Tonight, Len has a phone call with his Canadian Grandma and Grandad! Hello!',
+        'よるは、カナダの おばあちゃんと おじいちゃんと でんわするよ！もしもし！',
+        'evening'
+      ),
+      step(
+        'sleep',
+        'home',
+        'Then Len sleeps in his own bed. Good night!',
+        'それから、じぶんの ベッドで ねんね。おやすみ！',
+        'night'
+      ),
+    ],
+  };
+
+  const JAN_SATURDAY_DAY = {
+    audio: 'jan-sat',
+    icons: ['jpSchool', 'abc'],
+    sleep: 'home',
+    steps: [
+      step('wake', 'home', "Good morning, Len! It's Saturday!", 'おはよう、レンくん！きょうは どようびだよ！', 'morning'),
+      step(
+        'jpSchool',
+        'home',
+        'Len goes to Japanese school to learn and play with friends!',
+        'レンくんは にほんごがっこうに いって、おともだちと べんきょうしたり あそんだり するよ！',
+        'daytime'
+      ),
+      step(
+        'englishClass',
+        'home',
+        'Mommy also teaches English to Riona and Ikki! A, B, C!',
+        'ママは リオナと イッキに えいごを おしえるよ！エー、ビー、シー！',
+        'afternoon'
+      ),
+      step(
+        'sleep',
+        'home',
+        'At night, Len sleeps in his own bed. Good night!',
+        'よるは、じぶんの ベッドで ねんね。おやすみ！',
+        'night'
+      ),
+    ],
+  };
+
+  const JAN_SPECIAL_DAYS = {
+    1: {
+      audio: 'jan-01',
+      icons: ['kagamimochi', 'sparkle'],
+      sleep: 'home',
+      special: true,
+      steps: [
+        step(
+          'wake',
+          'home',
+          'Happy New Year, Len! Welcome to January!',
+          'あけまして おめでとう、レンくん！1がつが はじまったよ！',
+          'morning'
+        ),
+        step(
+          'play',
+          'home',
+          "We celebrate New Year's Day and play at home with Mommy and Daddy!",
+          'おしょうがつだよ！ママと パパと、おうちで たのしく あそぼう！',
+          'daytime'
+        ),
+        step(
+          'sleep',
+          'home',
+          'At night, Len sleeps in his own bed. Good night!',
+          'よるは、じぶんの ベッドで ねんね。おやすみ！',
+          'night'
+        ),
+      ],
+    },
+    2: {
+      audio: 'jan-02',
+      icons: ['kagamimochi', 'balloon'],
+      sleep: 'home',
+      special: true,
+      steps: [
+        step(
+          'wake',
+          'home',
+          "Good morning, Len! Today is a special New Year's party day!",
+          'おはよう、レンくん！きょうは とくべつな おしょうがつ パーティーの ひだよ！',
+          'morning'
+        ),
+        step(
+          'oshogatsu',
+          'home',
+          "We have an Oshogatsu New Year's party at Otto-chan's house! Yay!",
+          'オットちゃんの おうちで、おしょうがつ パーティーを するよ！やったー！',
+          'daytime'
+        ),
+        step(
+          'sleep',
+          'home',
+          'At night, Len sleeps in his own bed. Good night!',
+          'よるは、じぶんの ベッドで ねんね。おやすみ！',
+          'night'
+        ),
+      ],
+    },
+    4: {
+      audio: 'jan-04',
+      icons: ['backpack', 'phone'],
+      sleep: 'home',
+      steps: [
+        step(
+          'wake',
+          'home',
+          'Good morning, Len! Today you go back to daycare!',
+          'おはよう、レンくん！きょうから また ほいくえんが はじまるよ！',
+          'morning'
+        ),
+        step(
+          'school',
+          'home',
+          'Len goes back to regular daycare to play with all his friends!',
+          'いつもの ほいくえんに もどって、おともだちと いっぱい あそぶよ！',
+          'daytime'
+        ),
+        step(
+          'phoneCall',
+          'home',
+          'Tonight, Len has a phone call with his Canadian Grandma and Grandad! Hello!',
+          'よるは、カナダの おばあちゃんと おじいちゃんと でんわするよ！もしもし！',
+          'evening'
+        ),
+        step(
+          'sleep',
+          'home',
+          'Then Len sleeps in his own bed. Good night!',
+          'それから、じぶんの ベッドで ねんね。おやすみ！',
+          'night'
+        ),
+      ],
+    },
+  };
+
   const I18N = {
     en: {
       langName: 'English',
       month: 'December',
+      months: {
+        '2026-12': 'December',
+        '2027-01': 'January',
+      },
       weekdays: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
       sleeps: (n) => (n === 1 ? '1 more sleep!' : `${n} more sleeps!`),
       merryChristmas: 'Merry Christmas!',
+      happyNewYear: 'Happy New Year!',
       back: 'Calendar',
       replay: 'Again',
       tomorrow: 'Next day',
       soundHint: 'Tap to hear the story',
-      openDay: (d) => `December ${d}`,
+      openDay: (d, monthId = DEFAULT_MONTH_ID) => `${I18N.en.months[monthId] || 'December'} ${d}`,
+      monthLabel: (monthId) => {
+        const m = getMonth(monthId);
+        return `${I18N.en.months[m.id]} ${m.year}`;
+      },
       today: 'Today',
       done: 'Done',
       sleepAt: 'Sleep at',
@@ -342,18 +539,34 @@ window.CalendarData = (function () {
         lynne: "Auntie Lynne's",
       },
       moments: ['Morning', 'Daytime', 'Night'],
+      momentLabels: {
+        morning: 'Morning',
+        daytime: 'Daytime',
+        afternoon: 'Afternoon',
+        evening: 'Evening',
+        night: 'Night',
+      },
     },
     ja: {
       langName: '日本語',
       month: '12月',
+      months: {
+        '2026-12': '12月',
+        '2027-01': '1月',
+      },
       weekdays: ['月', '火', '水', '木', '金', '土', '日'],
       sleeps: (n) => `${n}かい ねたら！`,
       merryChristmas: 'メリークリスマス！',
+      happyNewYear: 'あけまして おめでとう！',
       back: 'カレンダー',
       replay: 'もういちど',
       tomorrow: 'つぎのひ',
       soundHint: 'タップして おはなしを きこう',
-      openDay: (d) => `12月${d}日`,
+      openDay: (d, monthId = DEFAULT_MONTH_ID) => `${I18N.ja.months[monthId] || '12月'}${d}日`,
+      monthLabel: (monthId) => {
+        const m = getMonth(monthId);
+        return `${m.year}年${I18N.ja.months[m.id]}`;
+      },
       today: 'きょう',
       done: 'おわり',
       sleepAt: 'ねるところ',
@@ -364,6 +577,13 @@ window.CalendarData = (function () {
         lynne: 'リンおばさんの おうち',
       },
       moments: ['あさ', 'ひる', 'よる'],
+      momentLabels: {
+        morning: 'あさ',
+        daytime: 'ひる',
+        afternoon: 'ごご',
+        evening: 'よる',
+        night: 'ねんね',
+      },
     },
   };
 
@@ -394,7 +614,52 @@ window.CalendarData = (function () {
     'ja/home': { cues: [3.95, 7.28], duration: 11.36 },
   };
 
-  function getDayPlan(day) {
+  function getMonth(monthId = DEFAULT_MONTH_ID) {
+    return MONTHS.find((m) => m.id === monthId) || MONTHS[0];
+  }
+
+  function getDefaultMonthId(today) {
+    if (!today) return DEFAULT_MONTH_ID;
+    const match = MONTHS.find((m) => m.year === today.getFullYear() && m.month === today.getMonth());
+    if (match) return match.id;
+    const first = MONTHS[0];
+    const last = MONTHS[MONTHS.length - 1];
+    if (today.getFullYear() > last.year || (today.getFullYear() === last.year && today.getMonth() > last.month)) {
+      return last.id;
+    }
+    return first.id;
+  }
+
+  function getAdjacentMonthId(monthId, delta) {
+    const idx = MONTHS.findIndex((m) => m.id === monthId);
+    if (idx === -1) return null;
+    const next = MONTHS[idx + delta];
+    return next ? next.id : null;
+  }
+
+  function getAdjacentDay(monthId, day, delta) {
+    const m = getMonth(monthId);
+    const nextDay = day + delta;
+    if (nextDay >= 1 && nextDay <= m.daysInMonth) {
+      return { monthId: m.id, day: nextDay };
+    }
+    const adjMonthId = getAdjacentMonthId(m.id, delta > 0 ? 1 : -1);
+    if (!adjMonthId) return null;
+    const adjMonth = getMonth(adjMonthId);
+    return { monthId: adjMonth.id, day: delta > 0 ? 1 : adjMonth.daysInMonth };
+  }
+
+  function getDayPlan(day, monthId = DEFAULT_MONTH_ID) {
+    if (monthId === '2027-01') {
+      if (JAN_SPECIAL_DAYS[day]) return JAN_SPECIAL_DAYS[day];
+      const weekday = getWeekdayIndex(day, monthId); // 0=Mon..6=Sun
+      if (day >= 4) {
+        if (weekday === 0) return JAN_MONDAY_DAY;
+        if (weekday >= 1 && weekday <= 4) return JAN_DAYCARE_DAY;
+        if (weekday === 5) return JAN_SATURDAY_DAY;
+      }
+      return DEFAULT_DAY;
+    }
     return SPECIAL_DAYS[day] || DEFAULT_DAY;
   }
 
@@ -402,10 +667,11 @@ window.CalendarData = (function () {
     return I18N[lang].places[place];
   }
 
-  function getCalendarWeeks() {
-    const firstWeekday = (new Date(YEAR, 11, 1).getDay() + 6) % 7; // Mon=0..Sun=6
+  function getCalendarWeeks(monthId = DEFAULT_MONTH_ID) {
+    const m = getMonth(monthId);
+    const firstWeekday = (new Date(m.year, m.month, 1).getDay() + 6) % 7; // Mon=0..Sun=6
     const cells = Array.from({ length: firstWeekday }, () => null);
-    for (let d = 1; d <= 31; d++) cells.push(d);
+    for (let d = 1; d <= m.daysInMonth; d++) cells.push(d);
     while (cells.length % 7 !== 0) cells.push(null);
 
     const weeks = [];
@@ -415,17 +681,19 @@ window.CalendarData = (function () {
     return weeks;
   }
 
-  function getWeekdayIndex(day) {
-    return (new Date(YEAR, 11, day).getDay() + 6) % 7;
+  function getWeekdayIndex(day, monthId = DEFAULT_MONTH_ID) {
+    const m = getMonth(monthId);
+    return (new Date(m.year, m.month, day).getDay() + 6) % 7;
   }
 
   function utcDayNumber(date) {
     return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
   }
 
-  function getDayStatus(day, today) {
+  function getDayStatus(day, today, monthId = DEFAULT_MONTH_ID) {
     if (!today) return null;
-    const diff = utcDayNumber(new Date(YEAR, 11, day)) - utcDayNumber(today);
+    const m = getMonth(monthId);
+    const diff = utcDayNumber(new Date(m.year, m.month, day)) - utcDayNumber(today);
     if (diff < 0) return 'past';
     if (diff === 0) return 'today';
     return 'future';
@@ -438,9 +706,15 @@ window.CalendarData = (function () {
 
   return {
     YEAR,
+    MONTHS,
+    DEFAULT_MONTH_ID,
     LANG_STORAGE_KEY,
     I18N,
     AUDIO_CUES,
+    getMonth,
+    getDefaultMonthId,
+    getAdjacentMonthId,
+    getAdjacentDay,
     getDayPlan,
     getPlaceName,
     getCalendarWeeks,

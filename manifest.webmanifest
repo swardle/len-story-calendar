@@ -1,7 +1,7 @@
 {
-  "name": "Len's December Calendar",
+  "name": "Len's Story Calendar",
   "short_name": "Len's Calendar",
-  "description": "Tap a day to see and hear what Len does and where he sleeps this December.",
+  "description": "Tap a day to see and hear what Len does and where he sleeps.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

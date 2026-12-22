@@ -115,6 +115,23 @@ window.CalendarAudio = (function () {
       tone(880, 0.32, 0.2, { gain: 0.06 });
     },
     play: () => tone(300, 0, 0.3, { to: 640, gain: 0.07 }),
+    oshogatsu: () => {
+      noise(0, 0.1, 1800, 700, 0.08);
+      arpeggio([523, 587, 659, 784, 1047], 0.11, 'triangle');
+    },
+    jpSchool: () => {
+      tone(659, 0, 0.45, { gain: 0.06 });
+      tone(523, 0.35, 0.45, { gain: 0.06 });
+      tone(587, 0.7, 0.45, { gain: 0.06 });
+      tone(392, 1.05, 0.75, { gain: 0.06 });
+    },
+    englishClass: () => arpeggio([523, 659, 784, 1047], 0.12, 'triangle'),
+    phoneCall: () => {
+      for (const base of [0, 0.45]) {
+        tone(880, base, 0.16, { gain: 0.055 });
+        tone(1109, base + 0.12, 0.18, { gain: 0.055 });
+      }
+    },
   };
 
   function playSfx(name) {
@@ -134,6 +151,7 @@ window.CalendarAudio = (function () {
     let currentCues = [FALLBACK_STEP_SECONDS, FALLBACK_STEP_SECONDS * 2];
     let currentTexts = null;
     let currentLang = 'en';
+    let stepCount = 3;
     let usingSpeech = false;
     let state = { step: 0, done: false, silent: false, run: 0 };
 
@@ -175,11 +193,13 @@ window.CalendarAudio = (function () {
     function start(audioKey, lang, stepTexts = null) {
       stop();
       const myRun = runId;
-      const trackKey = `${lang}/${audioKey}`;
-      const cueInfo = AUDIO_CUES[trackKey];
-      const cue1 = cueInfo ? cueInfo.cues[0] : FALLBACK_STEP_SECONDS;
-      const cue2 = cueInfo ? cueInfo.cues[1] : FALLBACK_STEP_SECONDS * 2;
-      currentCues = [cue1, cue2];
+      const trackKey = audioKey ? `${lang}/${audioKey}` : '';
+      const cueInfo = trackKey ? AUDIO_CUES[trackKey] : null;
+      stepCount = Array.isArray(stepTexts) && stepTexts.length > 0 ? stepTexts.length : 3;
+      const lastStep = stepCount - 1;
+      currentCues = cueInfo
+        ? cueInfo.cues
+        : Array.from({ length: lastStep }, (_, i) => FALLBACK_STEP_SECONDS * (i + 1));
       currentTexts = stepTexts;
       currentLang = lang;
 
@@ -193,7 +213,7 @@ window.CalendarAudio = (function () {
         usingSpeech = false;
         setState((prev) => ({ ...prev, step: fromStep, silent: true }));
         let delayIdx = 1;
-        for (let s = fromStep + 1; s <= 2; s++) {
+        for (let s = fromStep + 1; s <= lastStep; s++) {
           const stepNum = s;
           timers.push(
             window.setTimeout(() => {
@@ -234,14 +254,14 @@ window.CalendarAudio = (function () {
             if (finished || myRun !== runId) return;
             finished = true;
             window.clearTimeout(safetyTimer);
-            if (stepIdx < 2) {
+            if (stepIdx < lastStep) {
               timers.push(
                 window.setTimeout(() => {
                   if (myRun === runId) speakStep(stepIdx + 1);
                 }, 450)
               );
             } else {
-              setState((prev) => ({ ...prev, step: 2, done: true }));
+              setState((prev) => ({ ...prev, step: lastStep, done: true }));
             }
           };
 
@@ -274,6 +294,12 @@ window.CalendarAudio = (function () {
         }
       }
 
+      // Skip MP3 fetch when no pre-recorded clip exists so speech starts synchronously on tap
+      if (!cueInfo) {
+        fallbackToTimer();
+        return;
+      }
+
       if (!audioEl) {
         audioEl = new Audio();
         audioEl.preload = 'auto';
@@ -283,7 +309,11 @@ window.CalendarAudio = (function () {
       function tick() {
         if (myRun !== runId) return;
         const t = audioEl.currentTime;
-        const nextStep = t >= cue2 ? 2 : t >= cue1 ? 1 : 0;
+        let nextStep = 0;
+        for (let i = 0; i < currentCues.length; i++) {
+          if (t >= currentCues[i]) nextStep = i + 1;
+        }
+        nextStep = Math.min(nextStep, lastStep);
         if (state.step !== nextStep) {
           setState((prev) => ({ ...prev, step: nextStep }));
         }
@@ -293,7 +323,7 @@ window.CalendarAudio = (function () {
       audioEl.onended = () => {
         if (myRun !== runId) return;
         cancelAnimationFrame(rafId);
-        setState((prev) => ({ ...prev, step: 2, done: true }));
+        setState((prev) => ({ ...prev, step: lastStep, done: true }));
       };
       audioEl.onerror = fallbackToTimer;
 
@@ -324,7 +354,8 @@ window.CalendarAudio = (function () {
     }
 
     function jumpToStep(stepIndex) {
-      const clamped = Math.max(0, Math.min(2, stepIndex));
+      const lastStep = stepCount - 1;
+      const clamped = Math.max(0, Math.min(lastStep, stepIndex));
       if (usingSpeech) {
         timers.forEach((id) => window.clearTimeout(id));
         timers = [];
@@ -341,9 +372,13 @@ window.CalendarAudio = (function () {
           }
         }
       } else if (audioEl && !state.silent && audioEl.readyState > 0) {
-        const targetTime = clamped === 0 ? 0 : clamped === 1 ? currentCues[0] + 0.05 : currentCues[1] + 0.05;
+        const targetTime =
+          clamped === 0 ? 0 : (currentCues[clamped - 1] ?? FALLBACK_STEP_SECONDS * clamped) + 0.05;
         try {
-          audioEl.currentTime = Math.min(targetTime, Number.isFinite(audioEl.duration) ? Math.max(0, audioEl.duration - 0.1) : targetTime);
+          audioEl.currentTime = Math.min(
+            targetTime,
+            Number.isFinite(audioEl.duration) ? Math.max(0, audioEl.duration - 0.1) : targetTime
+          );
           if (audioEl.paused) {
             audioEl.play().catch(() => {});
           }
@@ -354,7 +389,7 @@ window.CalendarAudio = (function () {
         timers.forEach((id) => window.clearTimeout(id));
         timers = [];
       }
-      setState((prev) => ({ ...prev, step: clamped, done: clamped === 2 && prev.done }));
+      setState((prev) => ({ ...prev, step: clamped, done: clamped === lastStep && prev.done }));
     }
 
     return {

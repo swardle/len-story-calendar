@@ -63,6 +63,10 @@ window.CalendarArt = (function () {
     cousinB: { kid: true, skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'curly', shirt: C_PAL.teal },
     kidA: { kid: true, skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.purple },
     kidB: { kid: true, skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'short', shirt: C_PAL.green },
+    otto: { skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'short', shirt: C_PAL.teal },
+    riona: { kid: true, skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'pony', shirt: C_PAL.pink },
+    ikki: { kid: true, skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'short', shirt: C_PAL.orange },
+    sensei: { skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bun', shirt: C_PAL.lavender, glasses: true },
   };
 
   function esc(str) {
@@ -594,8 +598,114 @@ window.CalendarArt = (function () {
     </g>`;
   }
 
+  function svgPlumBlossom(r = 16, fill = C_PAL.pink) {
+    const petals = [0, 72, 144, 216, 288]
+      .map((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        const cx = (Math.cos(rad) * r * 0.56).toFixed(1);
+        const cy = (Math.sin(rad) * r * 0.56).toFixed(1);
+        return `<circle cx="${cx}" cy="${cy}" r="${(r * 0.44).toFixed(1)}" fill="${fill}" stroke="none"/>`;
+      })
+      .join('');
+    return `<g>${petals}<circle r="${(r * 0.28).toFixed(1)}" fill="${C_PAL.gold}" stroke="none"/></g>`;
+  }
+
+  function svgKagamimochi() {
+    return `<g>
+      <rect x="-34" y="-18" width="68" height="18" rx="4" fill="${C_PAL.wood}" stroke="none"/>
+      <rect x="-42" y="-30" width="84" height="14" rx="4" fill="${C_PAL.wood}" stroke="none"/>
+      <rect x="-12" y="-12" width="24" height="8" rx="4" fill="${C_PAL.brown}" stroke="none"/>
+      <path d="M-36,-30 L0,-20 L36,-30 L32,-34 L-32,-34Z" fill="${C_PAL.red}" stroke="none"/>
+      <path d="M-28,-30 L-16,-14 L-6,-30 M6,-30 L16,-14 L28,-30" fill="${C_PAL.white}" stroke="none"/>
+      <ellipse cx="0" cy="-48" rx="34" ry="18" fill="${C_PAL.white}" stroke="${C_PAL.shade}" stroke-width="2"/>
+      <ellipse cx="0" cy="-70" rx="24" ry="14" fill="${C_PAL.white}" stroke="${C_PAL.shade}" stroke-width="2"/>
+      <circle cx="0" cy="-90" r="13" fill="${C_PAL.orange}" stroke="none"/>
+      <ellipse cx="9" cy="-102" rx="8" ry="4" transform="rotate(-25 9 -102)" fill="${C_PAL.green}" stroke="none"/>
+      <line x1="0" y1="-102" x2="0" y2="-107" ${inkStroke(2.5, C_PAL.brown)}/>
+    </g>`;
+  }
+
+  function svgKadomatsu() {
+    return `<g>
+      <rect x="-28" y="-116" width="18" height="72" rx="4" fill="${C_PAL.green}" stroke="none"/>
+      <ellipse cx="-19" cy="-116" rx="9" ry="5" fill="${C_PAL.cream}" stroke="${C_PAL.greenDark}" stroke-width="2"/>
+      <rect x="-9" y="-138" width="18" height="94" rx="4" fill="${C_PAL.green}" stroke="none"/>
+      <ellipse cx="0" cy="-138" rx="9" ry="5" fill="${C_PAL.cream}" stroke="${C_PAL.greenDark}" stroke-width="2"/>
+      <rect x="10" y="-110" width="18" height="66" rx="4" fill="${C_PAL.green}" stroke="none"/>
+      <ellipse cx="19" cy="-110" rx="9" ry="5" fill="${C_PAL.cream}" stroke="${C_PAL.greenDark}" stroke-width="2"/>
+      <path d="M-40,-56 L-28,-74 L-18,-56 M18,-56 L28,-74 L40,-56 M-12,-58 L0,-78 L12,-58" fill="${C_PAL.greenDark}" stroke="none"/>
+      <rect x="-34" y="-56" width="68" height="56" rx="10" fill="${C_PAL.wood}" stroke="none"/>
+      <line x1="-34" y1="-40" x2="34" y2="-40" stroke="${C_PAL.red}" stroke-width="5"/>
+      <line x1="-34" y1="-24" x2="34" y2="-24" stroke="${C_PAL.gold}" stroke-width="4"/>
+      <g transform="translate(-14 -48)">${svgPlumBlossom(11, C_PAL.pink)}</g>
+      <g transform="translate(16 -46)">${svgPlumBlossom(10, C_PAL.white)}</g>
+    </g>`;
+  }
+
+  function svgDaruma() {
+    return `<g>
+      <ellipse cx="0" cy="-36" rx="34" ry="36" fill="${C_PAL.red}" stroke="none"/>
+      <ellipse cx="0" cy="-46" rx="22" ry="15" fill="${C_PAL.cream}" stroke="none"/>
+      <circle cx="-8" cy="-46" r="4" fill="${C_PAL.ink}"/>
+      <circle cx="8" cy="-46" r="4" fill="${C_PAL.ink}"/>
+      <path d="M-15,-54 Q-8,-58 -3,-53 M3,-53 Q8,-58 15,-54" fill="none" ${inkStroke(2.5)}/>
+      <path d="M-7,-37 Q0,-32 7,-37" fill="none" ${inkStroke(2)}/>
+      <path d="M-18,-18 Q0,-12 18,-18 M-14,-10 Q0,-5 14,-10" fill="none" stroke="${C_PAL.gold}" stroke-width="3.5" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  function svgFujiSun() {
+    return `<g>
+      <circle cx="0" cy="-76" r="24" fill="${C_PAL.red}" stroke="none"/>
+      <path d="M-86,0 L-22,-74 L22,-74 L86,0Z" fill="${C_PAL.blue}" stroke="none"/>
+      <path d="M-22,-74 L22,-74 L38,-54 L22,-60 L10,-48 L0,-58 L-10,-48 L-22,-60 L-38,-54Z" fill="${C_PAL.white}" stroke="none"/>
+    </g>`;
+  }
+
+  function svgMapleLeaf(fill = C_PAL.red) {
+    return `<path d="M0,-18 L4,-8 L13,-10 L9,-1 L17,2 L9,7 L11,11 L2,9 L2,17 L-2,17 L-2,9 L-11,11 L-9,7 L-17,2 L-9,-1 L-13,-10 L-4,-8Z" fill="${fill}" stroke="none"/>`;
+  }
+
+  function svgPhoneIcon() {
+    return `<g>
+      <rect x="-24" y="-66" width="48" height="66" rx="11" fill="${C_PAL.blue}" stroke="none"/>
+      <rect x="-18" y="-56" width="36" height="44" rx="5" fill="${C_PAL.yellow}" stroke="none"/>
+      <circle cx="0" cy="-6" r="3" fill="${C_PAL.white}"/>
+      <g transform="translate(0 -34) scale(0.75)">${svgHeart(C_PAL.red)}</g>
+      <path d="M28,-54 Q36,-46 28,-38" fill="none" stroke="${C_PAL.gold}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M34,-60 Q45,-46 34,-32" fill="none" stroke="${C_PAL.gold}" stroke-width="4" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  function svgJpSchoolBadge() {
+    return `<g>
+      <rect x="-36" y="-58" width="72" height="54" rx="9" fill="${C_PAL.greenDark}" stroke="${C_PAL.wood}" stroke-width="5"/>
+      <circle cx="22" cy="-46" r="6" fill="${C_PAL.red}" stroke="none"/>
+      <text x="-4" y="-19" text-anchor="middle" font-size="32" font-weight="700" fill="${C_PAL.white}" style="font-family:var(--font-display)">あ</text>
+    </g>`;
+  }
+
+  function svgAbcBadge() {
+    return `<g>
+      <rect x="-38" y="-54" width="76" height="52" rx="10" fill="${C_PAL.blue}" stroke="none"/>
+      <rect x="-32" y="-48" width="64" height="40" rx="6" fill="${C_PAL.cream}" stroke="none"/>
+      <text x="0" y="-19" text-anchor="middle" font-size="24" font-weight="700" fill="${C_PAL.red}" style="font-family:var(--font-display);letter-spacing:1px">ABC</text>
+    </g>`;
+  }
+
+  function svgNewYearLantern({ fill = C_PAL.red, string = 44 } = {}) {
+    return `<g>
+      <line x1="0" y1="0" x2="0" y2="${string}" ${inkStroke(2)}/>
+      <rect x="-9" y="${string - 2}" width="18" height="7" rx="2" fill="${C_PAL.gold}" stroke="none"/>
+      <ellipse cx="0" cy="${string + 24}" rx="20" ry="24" fill="${fill}" stroke="none"/>
+      <path d="M-19,${string + 16} Q0,${string + 22} 19,${string + 16} M-19,${string + 32} Q0,${string + 38} 19,${string + 32}" fill="none" stroke="${C_PAL.gold}" stroke-width="2.5"/>
+      <rect x="-8" y="${string + 45}" width="16" height="6" rx="2" fill="${C_PAL.gold}" stroke="none"/>
+      <line x1="0" y1="${string + 51}" x2="0" y2="${string + 64}" stroke="${C_PAL.gold}" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+  }
+
   /* ------------------------------------------------------------------------
-     Scene Backdrops & 15 Animated Story Scenes
+     Scene Backdrops & Animated Story Scenes
      ------------------------------------------------------------------------ */
 
   function bgDay(ground = C_PAL.snow) {
@@ -1017,6 +1127,171 @@ window.CalendarArt = (function () {
     `;
   }
 
+  function sceneOshogatsu() {
+    const flags = [60, 145, 230, 315, 400, 485, 570, 655]
+      .map((fx, i) => {
+        const fy = 12 + 34 * (1 - ((fx + 27 - 400) / 400) ** 2);
+        const fill = i % 2 === 0 ? C_PAL.red : C_PAL.white;
+        return `<path d="M${fx},${fy} L${fx + 54},${fy} L${fx + 27},${fy + 36}Z" fill="${fill}" stroke="${C_PAL.red}" stroke-width="1.5"/>`;
+      })
+      .join('');
+    const blossoms = [
+      [140, 126, 16, C_PAL.pink, 0],
+      [660, 124, 16, C_PAL.pink, 0.5],
+      [220, 180, 13, C_PAL.red, 1.0],
+      [585, 176, 13, C_PAL.red, 0.8],
+    ]
+      .map(([x, y, r, fill, delay]) => placeGroup({ x, y, anim: 'a-twinkle', delay }, svgPlumBlossom(r, fill)))
+      .join('');
+
+    return `
+      ${bgRoom(C_PAL.cream)}
+      <g transform="translate(400 242)">
+        <rect x="-78" y="-138" width="156" height="142" rx="4" fill="${C_PAL.gold}" stroke="none"/>
+        <rect x="-66" y="-126" width="132" height="118" rx="2" fill="${C_PAL.white}" stroke="none"/>
+        <rect x="-86" y="-144" width="172" height="10" rx="5" fill="${C_PAL.brown}" stroke="none"/>
+        <rect x="-86" y="0" width="172" height="10" rx="5" fill="${C_PAL.brown}" stroke="none"/>
+        ${placeGroup({ x: 0, y: -12, s: 0.72 }, svgFujiSun())}
+      </g>
+      <path d="M0,12 Q400,80 800,12" fill="none" ${inkStroke()}/>
+      ${flags}
+      ${blossoms}
+      ${placeGroup({ x: 68, y: 424, s: 1.05 }, svgKadomatsu())}
+      ${placeGroup({ x: 734, y: 424, s: 1.0, anim: 'a-sway' }, svgDaruma())}
+      ${svgActor({ who: 'dad', x: 185, y: 452, s: 1.55 })}
+      ${svgActor({ who: 'mom', x: 280, y: 452, s: 1.55, wave: true })}
+      ${svgActor({ who: 'otto', x: 520, y: 452, s: 1.55, wave: true })}
+      ${svgActor({ who: 'friendA', x: 620, y: 452, s: 1.55, cheer: true })}
+      ${svgActor({ who: 'len', x: 400, y: 432, s: 1.65, hat: 'party', cheer: true, bounce: true })}
+      ${svgTable({ x1: 125, x2: 675, cloth: C_PAL.red })}
+      ${placeGroup({ x: 240, y: 410, s: 1.05 }, svgPlate(C_PAL.orange))}
+      ${placeGroup({ x: 560, y: 410, s: 1.05 }, svgPlate(C_PAL.gold))}
+      ${placeGroup({ x: 400, y: 412, s: 0.82, anim: 'a-pop', delay: 0.25 }, svgKagamimochi())}
+      ${svgSteam(240, 386)}
+      ${svgSteam(560, 386, 0.9)}
+    `;
+  }
+
+  function sceneJpSchool() {
+    const sparkles = [
+      [188, 108, 0],
+      [620, 102, 0.5],
+      [400, 56, 1.0],
+    ]
+      .map(([x, y, delay]) => placeGroup({ x, y, anim: 'a-twinkle', delay }, svgSparkle(13)))
+      .join('');
+
+    return `
+      ${bgRoom(C_PAL.cream)}
+      <g transform="translate(52 84)">
+        <rect width="108" height="72" rx="8" fill="${C_PAL.white}" stroke="${C_PAL.wood}" stroke-width="5"/>
+        <circle cx="54" cy="36" r="20" fill="${C_PAL.red}" stroke="none"/>
+      </g>
+      <g transform="translate(210 68)">
+        <rect width="380" height="186" rx="12" fill="${C_PAL.greenDark}" stroke="${C_PAL.wood}" stroke-width="10"/>
+        <text x="190" y="114" text-anchor="middle" font-size="68" font-weight="700" fill="${C_PAL.white}" style="font-family:var(--font-display);letter-spacing:14px">あいう</text>
+        <g transform="translate(334 148)">${svgPlumBlossom(16, C_PAL.pink)}</g>
+        <rect x="40" y="176" width="54" height="8" rx="4" fill="${C_PAL.white}" stroke="none"/>
+        <rect x="108" y="176" width="38" height="8" rx="4" fill="${C_PAL.yellow}" stroke="none"/>
+      </g>
+      <g transform="translate(692 122)">
+        <circle r="36" fill="${C_PAL.white}" stroke="${C_PAL.wood}" stroke-width="5"/>
+        <path d="M0,0 L0,-20 M0,0 L14,8" fill="none" ${inkStroke(3.5)}/>
+        <circle r="4" fill="${C_PAL.red}"/>
+      </g>
+      ${sparkles}
+      ${svgActor({ who: 'mom', x: 96, y: 452, s: 1.5, wave: true })}
+      ${svgActor({ who: 'kidA', x: 382, y: 456, s: 1.48, wave: true })}
+      ${svgActor({ who: 'kidB', x: 468, y: 456, s: 1.48, cheer: true, bounce: true, delay: 0.3 })}
+      ${svgActor({ who: 'sensei', x: 618, y: 452, s: 1.58, wave: true })}
+      ${placeGroup({ anim: 'a-enter-left' }, svgActor({ who: 'len', x: 245, y: 456, s: 1.55, backpack: true, bounce: true }))}
+    `;
+  }
+
+  function svgOpenBook(cover = C_PAL.red) {
+    return `<g>
+      <path d="M-36,-4 Q-18,-18 0,-6 Q18,-18 36,-4 L36,4 Q18,-8 0,4 Q-18,-8 -36,4Z" fill="${cover}" stroke="none"/>
+      <path d="M-32,-8 Q-16,-20 0,-9 Q16,-20 32,-8 L32,-2 Q16,-13 0,-2 Q-16,-13 -32,-2Z" fill="${C_PAL.white}" stroke="none"/>
+      <line x1="0" y1="-9" x2="0" y2="3" ${inkStroke(1.8)}/>
+    </g>`;
+  }
+
+  function sceneEnglishClass() {
+    return `
+      ${bgRoom(C_PAL.yellow, 48)}
+      <g transform="translate(462 60)">
+        <line x1="40" y1="184" x2="10" y2="364" stroke="${C_PAL.wood}" stroke-width="12" stroke-linecap="round"/>
+        <line x1="252" y1="184" x2="282" y2="364" stroke="${C_PAL.wood}" stroke-width="12" stroke-linecap="round"/>
+        <rect width="292" height="190" rx="14" fill="${C_PAL.white}" stroke="${C_PAL.blue}" stroke-width="10"/>
+        <text x="68" y="122" text-anchor="middle" font-size="78" font-weight="700" fill="${C_PAL.red}" style="font-family:var(--font-display)">A</text>
+        <text x="148" y="122" text-anchor="middle" font-size="78" font-weight="700" fill="${C_PAL.blue}" style="font-family:var(--font-display)">B</text>
+        <text x="228" y="122" text-anchor="middle" font-size="78" font-weight="700" fill="${C_PAL.green}" style="font-family:var(--font-display)">C</text>
+        ${placeGroup({ x: 256, y: 36, anim: 'a-twinkle' }, svgStar(14))}
+        ${placeGroup({ x: 38, y: 156, anim: 'a-twinkle', delay: 0.5 }, svgSparkle(12, C_PAL.gold))}
+      </g>
+      ${svgActor({ who: 'len', x: 86, y: 460, s: 1.48, cheer: true, bounce: true, delay: 0.2 })}
+      ${svgActor({ who: 'riona', x: 235, y: 432, s: 1.65, cheer: true, bounce: true })}
+      ${svgActor({ who: 'ikki', x: 365, y: 432, s: 1.65, wave: true, bounce: true, delay: 0.35 })}
+      ${svgActor({ who: 'mom', x: 608, y: 452, s: 1.65, wave: true })}
+      ${svgTable({ x1: 162, x2: 446, cloth: C_PAL.teal })}
+      ${placeGroup({ x: 235, y: 406, s: 1.1 }, svgOpenBook(C_PAL.red))}
+      ${placeGroup({ x: 365, y: 406, s: 1.1 }, svgOpenBook(C_PAL.blue))}
+    `;
+  }
+
+  function scenePhoneCall() {
+    const windowStars = [
+      [88, 86, 0],
+      [134, 114, 0.5],
+      [182, 82, 0.9],
+    ]
+      .map(([x, y, delay]) => placeGroup({ x, y, anim: 'a-twinkle', delay }, svgSparkle(8, C_PAL.yellow)))
+      .join('');
+    const hearts = [
+      [388, 250, 0],
+      [414, 210, 0.7],
+      [372, 184, 1.4],
+    ]
+      .map(([x, y, delay]) => placeGroup({ x, y, anim: 'a-float', delay }, svgHeart(C_PAL.red)))
+      .join('');
+
+    return `
+      ${bgRoom(C_PAL.lavender)}
+      <g>
+        <rect x="52" y="54" width="166" height="130" rx="10" fill="${C_PAL.night}" stroke="${C_PAL.wood}" stroke-width="6"/>
+        ${windowStars}
+        ${placeGroup({ x: 174, y: 126, s: 0.58, anim: 'a-bob' }, svgSleepyMoon())}
+        <line x1="135" y1="54" x2="135" y2="184" ${inkStroke(2.5, C_PAL.wood)}/>
+        <line x1="52" y1="119" x2="218" y2="119" ${inkStroke(2.5, C_PAL.wood)}/>
+      </g>
+      ${svgActor({ who: 'dad', x: 96, y: 460, s: 1.55, wave: true })}
+      ${svgActor({ who: 'mom', x: 196, y: 460, s: 1.55, wave: true })}
+      ${svgActor({ who: 'len', x: 306, y: 466, s: 1.62, cheer: true, bounce: true })}
+      ${svgTable({ x1: 392, x2: 760, cloth: C_PAL.blue })}
+      <g>
+        <rect x="556" y="380" width="44" height="28" rx="6" fill="${C_PAL.gray}" stroke="none"/>
+        <rect x="524" y="400" width="108" height="12" rx="6" fill="${C_PAL.gray}" stroke="none"/>
+        <rect x="430" y="160" width="296" height="224" rx="22" fill="${C_PAL.hairBlack}" stroke="none"/>
+        <rect x="446" y="176" width="264" height="192" rx="12" fill="${C_PAL.sky}" stroke="none"/>
+        <rect x="446" y="314" width="264" height="54" rx="8" fill="${C_PAL.cream}" stroke="none"/>
+        <rect x="652" y="186" width="48" height="32" rx="5" fill="${C_PAL.white}" stroke="none"/>
+        <rect x="652" y="186" width="11" height="32" rx="2" fill="${C_PAL.red}" stroke="none"/>
+        <rect x="689" y="186" width="11" height="32" rx="2" fill="${C_PAL.red}" stroke="none"/>
+        <g transform="translate(676 202) scale(0.55)">${svgMapleLeaf(C_PAL.red)}</g>
+        <g transform="translate(524 358) scale(1.22)">
+          ${svgPerson({ look: CHARACTERS.grandma, wave: true })}
+        </g>
+        <g transform="translate(632 358) scale(1.22)">
+          ${svgPerson({ look: CHARACTERS.grandpa, cheer: true })}
+        </g>
+        <circle cx="578" cy="168" r="3.5" fill="${C_PAL.teal}"/>
+      </g>
+      <path d="M408,214 Q394,244 408,274" fill="none" stroke="${C_PAL.gold}" stroke-width="5" stroke-linecap="round" class="a-glow"/>
+      <path d="M392,198 Q372,244 392,290" fill="none" stroke="${C_PAL.gold}" stroke-width="5" stroke-linecap="round" class="a-glow"/>
+      ${hearts}
+    `;
+  }
+
   function renderStoryScene(step, label) {
     let body = '';
     switch (step.scene) {
@@ -1035,6 +1310,10 @@ window.CalendarArt = (function () {
       case 'train': body = sceneTrain(); break;
       case 'games': body = sceneGames(); break;
       case 'play': body = scenePlay(); break;
+      case 'oshogatsu': body = sceneOshogatsu(); break;
+      case 'jpSchool': body = sceneJpSchool(); break;
+      case 'englishClass': body = sceneEnglishClass(); break;
+      case 'phoneCall': body = scenePhoneCall(); break;
       default: body = scenePlay(); break;
     }
     return `<svg viewBox="0 0 ${SCENE_W} ${SCENE_H}" role="img" aria-label="${esc(label)}">${body}</svg>`;
@@ -1074,6 +1353,10 @@ window.CalendarArt = (function () {
     balloon: { box: '-34 -128 68 132', render: () => svgBalloon() },
     train: { box: '-12 -142 204 146', render: () => svgTrain() },
     dice: { box: '-24 -24 48 48', render: () => svgDie() },
+    kagamimochi: { box: '-46 -112 92 116', render: () => svgKagamimochi() },
+    jpSchool: { box: '-44 -66 88 70', render: () => svgJpSchoolBadge() },
+    abc: { box: '-44 -60 88 64', render: () => svgAbcBadge() },
+    phone: { box: '-30 -72 80 76', render: () => svgPhoneIcon() },
   };
 
   function renderCellIcon(id, className) {
@@ -1100,7 +1383,15 @@ window.CalendarArt = (function () {
     return `<svg viewBox="-22 -22 44 44" class="today-star" aria-hidden="true">${placeGroup({ anim: 'a-bounce' }, svgStar(18))}</svg>`;
   }
 
-  function renderHeaderLeft() {
+  function renderHeaderLeft(theme = 'december') {
+    if (theme === 'january') {
+      return `<svg viewBox="-90 -200 410 204" preserveAspectRatio="xMinYMax meet" class="cal-header-art" aria-hidden="true">
+        ${placeGroup({ x: -12, y: 0, s: 1.32 }, svgKadomatsu())}
+        ${placeGroup({ x: 112, y: 0, s: 1.15, anim: 'a-sway' }, svgDaruma())}
+        ${placeGroup({ x: 204, y: -26, s: 1.25 }, svgPlumBlossom(18, C_PAL.pink))}
+        ${placeGroup({ x: 256, y: -16, s: 0.95 }, svgPlumBlossom(16, C_PAL.red))}
+      </svg>`;
+    }
     return `<svg viewBox="-108 -214 420 218" preserveAspectRatio="xMinYMax meet" class="cal-header-art" aria-hidden="true">
       ${placeGroup({ anim: 'a-sway' }, svgSnowman())}
       ${placeGroup({ x: 196, y: -4, s: 0.92 }, svgSantaHat())}
@@ -1108,7 +1399,14 @@ window.CalendarArt = (function () {
     </svg>`;
   }
 
-  function renderHeaderRight() {
+  function renderHeaderRight(theme = 'december') {
+    if (theme === 'january') {
+      return `<svg viewBox="-110 -216 390 220" preserveAspectRatio="xMaxYMax meet" class="cal-header-art" aria-hidden="true">
+        ${placeGroup({ x: -12, y: 0, s: 1.5 }, svgKagamimochi())}
+        ${placeGroup({ x: 158, y: 0, s: 0.96, anim: 'a-sway' }, svgSnowman())}
+        ${placeGroup({ x: 248, y: -24, s: 1.15 }, svgPlumBlossom(18, C_PAL.pink))}
+      </svg>`;
+    }
     return `<svg viewBox="-100 -224 380 228" preserveAspectRatio="xMaxYMax meet" class="cal-header-art" aria-hidden="true">
       ${placeGroup({ s: 1.2 }, svgTree(true))}
       ${placeGroup({ x: 158, y: 0, s: 1.55 }, svgGift({ dots: true }))}
@@ -1131,18 +1429,30 @@ window.CalendarArt = (function () {
     { left: '17%', top: '20%', size: 12, kind: 'dot', delay: 0.3 },
   ];
 
-  function renderHeaderDecor() {
+  function renderHeaderDecor(theme = 'december') {
     const sprinkles = HEADER_SPRINKLES.map((item) => {
       const shape =
         item.kind === 'star'
-          ? svgStar(17)
+          ? theme === 'january'
+            ? svgPlumBlossom(17, C_PAL.pink)
+            : svgStar(17)
           : item.kind === 'flake'
             ? svgSnowflake(17, C_PAL.white)
-            : `<circle r="14" fill="${C_PAL.red}"/>`;
+            : `<circle r="14" fill="${theme === 'january' ? C_PAL.gold : C_PAL.red}"/>`;
       return `<svg viewBox="-20 -20 40 40" width="${item.size}" height="${item.size}" class="header-sprinkle" style="left:${item.left};top:${item.top}" aria-hidden="true">
         <g class="a-twinkle" style="animation-delay:${item.delay}s;animation-duration:2.8s">${shape}</g>
       </svg>`;
     }).join('');
+
+    if (theme === 'january') {
+      return `${sprinkles}
+        <svg viewBox="-30 0 60 120" class="header-ornament header-ornament--left" aria-hidden="true">
+          ${placeGroup({ anim: 'a-sway' }, svgNewYearLantern({ fill: C_PAL.red, string: 42 }))}
+        </svg>
+        <svg viewBox="-30 0 60 138" class="header-ornament header-ornament--right" aria-hidden="true">
+          ${placeGroup({ anim: 'a-sway', delay: -1 }, svgNewYearLantern({ fill: C_PAL.orange, string: 58 }))}
+        </svg>`;
+    }
 
     return `${sprinkles}
       <svg viewBox="-30 0 60 110" class="header-ornament header-ornament--left" aria-hidden="true">
@@ -1158,6 +1468,15 @@ window.CalendarArt = (function () {
       ${placeGroup({ x: -22, y: 0, s: 1.1 }, svgGift({ box: C_PAL.green, ribbon: C_PAL.red }))}
       ${placeGroup({ x: 38, y: 0, s: 0.72 }, svgGift({ box: C_PAL.red, ribbon: C_PAL.gold }))}
       ${placeGroup({ x: -52, y: -2, s: 0.5 }, svgHolly())}
+    </svg>`;
+  }
+
+  function renderJanuaryLeadArt() {
+    return `<svg viewBox="-115 -118 285 122" class="jan-lead-art" aria-hidden="true">
+      ${placeGroup({ x: -20, y: 0, s: 1.05 }, svgFujiSun())}
+      ${placeGroup({ x: 102, y: 0, s: 0.85 }, svgKagamimochi())}
+      ${placeGroup({ x: -94, y: -18, s: 0.9 }, svgPlumBlossom(15, C_PAL.pink))}
+      ${placeGroup({ x: 56, y: -88, anim: 'a-twinkle' }, svgSparkle(11, C_PAL.gold))}
     </svg>`;
   }
 
@@ -1189,12 +1508,20 @@ window.CalendarArt = (function () {
   const UI_ICONS = {
     arrowRight: (sw = 2) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+    bookOpen: (sw = 2) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>`,
     calendarDays: (sw = 2) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>`,
     check: (sw = 4) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+    chevronLeft: (sw = 2.75) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+    chevronRight: (sw = 2.75) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
     moon: (sw = 2) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`,
+    phone: (sw = 2) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
     rotateCcw: (sw = 2) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
     star: (sw = 2) =>
@@ -1215,6 +1542,7 @@ window.CalendarArt = (function () {
     renderHeaderRight,
     renderHeaderDecor,
     renderTailGifts,
+    renderJanuaryLeadArt,
     renderFlag,
     UI_ICONS,
     esc,

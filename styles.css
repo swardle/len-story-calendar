@@ -173,25 +173,72 @@ button:focus-visible {
 
 .cal-header-art {
   height: 100%;
-  width: 30%;
+  width: 28%;
   position: relative;
+  flex-shrink: 0;
+}
+
+.cal-header-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding-bottom: 0.25rem;
+  align-self: center;
 }
 
 .cal-header-title {
   position: relative;
-  padding-bottom: 0.25rem;
   text-align: center;
 }
 
 .cal-header-title h1 {
-  font-size: clamp(2.5rem, 11vh, 6.5rem);
+  font-size: clamp(2.25rem, 10vh, 6.25rem);
   font-weight: 600;
   line-height: 0.95;
 }
 
 .cal-header-title p {
-  font-size: clamp(1.5rem, 6vh, 3.5rem);
+  font-size: clamp(1.35rem, 5.5vh, 3.25rem);
   line-height: 1;
+}
+
+.month-nav-btn,
+.month-nav-spacer {
+  width: clamp(2.75rem, 6.5vh, 4rem);
+  height: clamp(2.75rem, 6.5vh, 4rem);
+  flex-shrink: 0;
+}
+
+.month-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.month-nav-btn svg {
+  width: 60%;
+  height: 60%;
+}
+
+.month-nav-btn:active,
+.month-nav-btn.is-pressed {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .month-nav-btn:hover {
+    background-color: var(--accent);
+  }
 }
 
 .header-sprinkle {
@@ -358,10 +405,19 @@ button:focus-visible {
 .cell-icon {
   height: clamp(1.75rem, 7.5vh, 4rem);
   width: auto;
+  min-width: 0;
+}
+
+.day-icons:has(> :nth-child(2)) .cell-icon {
+  height: clamp(1.4rem, 6vh, 3.25rem);
 }
 
 .cell-icon--special {
   height: clamp(2rem, 8.2vh, 4.5rem);
+}
+
+.day-icons:has(> :nth-child(2)) .cell-icon--special {
+  height: clamp(1.6rem, 6.6vh, 3.6rem);
 }
 
 .cell-sleep {
@@ -403,15 +459,18 @@ button:focus-visible {
   width: 75%;
 }
 
-/* Tail cell with language switcher & gifts */
+/* Lead & tail cells with seasonal art & language switcher */
+.lead-cell,
 .tail-cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0 0.75rem;
+  overflow: hidden;
 }
 
+.jan-lead-art,
 .tail-gifts {
   height: 88%;
   width: auto;
