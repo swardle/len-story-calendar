@@ -1385,14 +1385,14 @@ window.CalendarArt = (function () {
 
   function renderHeaderLeft(theme = 'december') {
     if (theme === 'january') {
-      return `<svg viewBox="-90 -200 410 204" preserveAspectRatio="xMinYMax meet" class="cal-header-art" aria-hidden="true">
+      return `<svg viewBox="-90 -200 410 204" preserveAspectRatio="xMinYMax meet" class="cal-header-art cal-header-art--left" aria-hidden="true">
         ${placeGroup({ x: -12, y: 0, s: 1.32 }, svgKadomatsu())}
         ${placeGroup({ x: 112, y: 0, s: 1.15, anim: 'a-sway' }, svgDaruma())}
         ${placeGroup({ x: 204, y: -26, s: 1.25 }, svgPlumBlossom(18, C_PAL.pink))}
         ${placeGroup({ x: 256, y: -16, s: 0.95 }, svgPlumBlossom(16, C_PAL.red))}
       </svg>`;
     }
-    return `<svg viewBox="-108 -214 420 218" preserveAspectRatio="xMinYMax meet" class="cal-header-art" aria-hidden="true">
+    return `<svg viewBox="-108 -214 420 218" preserveAspectRatio="xMinYMax meet" class="cal-header-art cal-header-art--left" aria-hidden="true">
       ${placeGroup({ anim: 'a-sway' }, svgSnowman())}
       ${placeGroup({ x: 196, y: -4, s: 0.92 }, svgSantaHat())}
       ${placeGroup({ x: 288, y: -10, s: 0.8 }, svgHolly())}
@@ -1401,13 +1401,13 @@ window.CalendarArt = (function () {
 
   function renderHeaderRight(theme = 'december') {
     if (theme === 'january') {
-      return `<svg viewBox="-110 -216 390 220" preserveAspectRatio="xMaxYMax meet" class="cal-header-art" aria-hidden="true">
+      return `<svg viewBox="-110 -216 390 220" preserveAspectRatio="xMaxYMax meet" class="cal-header-art cal-header-art--right" aria-hidden="true">
         ${placeGroup({ x: -12, y: 0, s: 1.5 }, svgKagamimochi())}
         ${placeGroup({ x: 158, y: 0, s: 0.96, anim: 'a-sway' }, svgSnowman())}
         ${placeGroup({ x: 248, y: -24, s: 1.15 }, svgPlumBlossom(18, C_PAL.pink))}
       </svg>`;
     }
-    return `<svg viewBox="-100 -224 380 228" preserveAspectRatio="xMaxYMax meet" class="cal-header-art" aria-hidden="true">
+    return `<svg viewBox="-100 -224 380 228" preserveAspectRatio="xMaxYMax meet" class="cal-header-art cal-header-art--right" aria-hidden="true">
       ${placeGroup({ s: 1.2 }, svgTree(true))}
       ${placeGroup({ x: 158, y: 0, s: 1.55 }, svgGift({ dots: true }))}
       ${placeGroup({ x: 244, y: -8, s: 0.8 }, svgHolly())}

@@ -173,18 +173,20 @@ button:focus-visible {
 
 .cal-header-art {
   height: 100%;
-  width: 28%;
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 28%;
   position: relative;
-  flex-shrink: 0;
 }
 
 .cal-header-center {
   position: relative;
   z-index: 2;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  gap: clamp(0.4rem, 1.5vw, 1.25rem);
   padding-bottom: 0.25rem;
   align-self: center;
 }
@@ -195,20 +197,20 @@ button:focus-visible {
 }
 
 .cal-header-title h1 {
-  font-size: clamp(2.25rem, 10vh, 6.25rem);
+  font-size: clamp(1.75rem, min(10vh, 10vw), 6.25rem);
   font-weight: 600;
   line-height: 0.95;
 }
 
 .cal-header-title p {
-  font-size: clamp(1.35rem, 5.5vh, 3.25rem);
+  font-size: clamp(1.15rem, min(5.5vh, 5.5vw), 3.25rem);
   line-height: 1;
 }
 
 .month-nav-btn,
 .month-nav-spacer {
-  width: clamp(2.75rem, 6.5vh, 4rem);
-  height: clamp(2.75rem, 6.5vh, 4rem);
+  width: clamp(2.5rem, min(6.5vh, 11vw), 4rem);
+  height: clamp(2.5rem, min(6.5vh, 11vw), 4rem);
   flex-shrink: 0;
 }
 
@@ -238,6 +240,31 @@ button:focus-visible {
 @media (hover: hover) {
   .month-nav-btn:hover {
     background-color: var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .cal-header {
+    justify-content: center;
+    height: clamp(6.5rem, 16vh, 9.5rem);
+  }
+
+  .cal-header-art {
+    position: absolute;
+    bottom: 0;
+    height: 70%;
+    width: 24%;
+    max-width: none;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .cal-header-art--left {
+    left: 0.25rem;
+  }
+
+  .cal-header-art--right {
+    right: 0.25rem;
   }
 }
 
