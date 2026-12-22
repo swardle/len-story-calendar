@@ -305,7 +305,7 @@ button:focus-visible {
   border-bottom: 2px solid var(--border);
   padding: 0.125rem 0;
   text-align: center;
-  font-size: clamp(0.9rem, 3vh, 1.5rem);
+  font-size: clamp(0.75rem, min(3vh, 3.4vw), 1.5rem);
   line-height: 1.25;
   letter-spacing: 0.025em;
 }
@@ -785,6 +785,137 @@ button:focus-visible {
   .story-caption-wrap {
     order: -1;
     flex-basis: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .calendar-shell {
+    padding:
+      calc(0.35rem + env(safe-area-inset-top, 0px))
+      calc(0.35rem + env(safe-area-inset-right, 0px))
+      calc(0.45rem + env(safe-area-inset-bottom, 0px))
+      calc(0.35rem + env(safe-area-inset-left, 0px));
+  }
+
+  .header-ornament {
+    height: 36%;
+  }
+
+  .header-ornament--left {
+    left: 16%;
+  }
+
+  .header-ornament--right {
+    left: 78%;
+  }
+
+  .countdown-cell {
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.15rem;
+  }
+
+  .countdown-tree {
+    height: 44%;
+    max-width: 90%;
+  }
+
+  .countdown-num {
+    font-size: clamp(1rem, 4.6vw, 1.5rem);
+  }
+
+  .countdown-label {
+    font-size: clamp(0.55rem, 2.3vw, 0.72rem);
+    line-height: 1.05;
+  }
+
+  .countdown-xmas {
+    font-size: 0.65rem;
+  }
+
+  .day-num {
+    top: 0.15rem;
+    left: 0.25rem;
+    font-size: clamp(0.95rem, 5vw, 1.35rem);
+  }
+
+  .done-sticker {
+    top: 0.15rem;
+    right: 0.15rem;
+    height: 1.1rem;
+    width: 1.1rem;
+    border-width: 2px;
+  }
+
+  .today-star {
+    top: 0.1rem;
+    right: 0.1rem;
+    height: 1.3rem;
+  }
+
+  .day-art-row {
+    left: 0.15rem;
+    right: 0.15rem;
+    bottom: 0.2rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.15rem;
+  }
+
+  .day-icons {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 0.12rem;
+  }
+
+  .cell-icon {
+    height: clamp(1.3rem, 6.8vw, 2.05rem);
+    max-width: 100%;
+  }
+
+  .day-icons:has(> :nth-child(2)) .cell-icon {
+    height: clamp(0.95rem, 4.8vw, 1.45rem);
+    max-width: 48%;
+  }
+
+  .cell-icon--special {
+    height: clamp(1.45rem, 7.4vw, 2.25rem);
+  }
+
+  .day-icons:has(> :nth-child(2)) .cell-icon--special {
+    height: clamp(1.05rem, 5.2vw, 1.6rem);
+    max-width: 48%;
+  }
+
+  .cell-sleep {
+    height: clamp(1.15rem, 5.6vw, 1.75rem);
+    max-width: 92%;
+  }
+
+  .cell-sleep--quiet {
+    height: clamp(1.45rem, 7vw, 2.1rem);
+  }
+
+  .lead-cell,
+  .tail-cell {
+    padding: 0 0.35rem;
+    gap: 0.25rem;
+  }
+
+  .jan-lead-art,
+  .tail-gifts {
+    height: 68%;
+    max-width: 44%;
+  }
+
+  .lang-toggle {
+    gap: 0.35rem;
+  }
+
+  .lang-btn {
+    height: 2rem;
   }
 }
 

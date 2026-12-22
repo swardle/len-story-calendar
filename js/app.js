@@ -698,13 +698,33 @@
     if (!document.hidden) refreshDate();
   });
 
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (Data.MONTHS.some((m) => m.id === hash)) {
+      state.selectedMonthId = hash;
+      if (state.selectedDay !== null) closeDayView();
+      else render();
+    }
+  });
+
   // Register offline service worker (on http/https origins)
   if (
     'serviceWorker' in navigator &&
     (window.location.protocol === 'https:' || window.location.protocol === 'http:')
   ) {
+    let reloadingForSw = false;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloadingForSw) {
+        reloadingForSw = true;
+        window.location.reload();
+      }
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js')
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     });
   }
 

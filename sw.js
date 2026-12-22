@@ -4,21 +4,21 @@
    with HTTP Range support so cached MP3s play offline on iOS Safari & Chrome.
    ========================================================================== */
 
-const CACHE_NAME = 'len-calendar-v7';
+const CACHE_NAME = 'len-calendar-v8';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
+  './styles.css?v=8',
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './js/data.js',
-  './js/art.js',
-  './js/audio.js',
-  './js/app.js',
+  './js/data.js?v=8',
+  './js/art.js?v=8',
+  './js/audio.js?v=8',
+  './js/app.js?v=8',
 ];
 
 const AUDIO_CLIPS = [
