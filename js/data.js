@@ -588,6 +588,7 @@ window.CalendarData = (function () {
   };
 
   const AUDIO_CUES = {
+    'en/dec-16': { cues: [2.2, 8.28], duration: 12.7 },
     'en/dec-17': { cues: [2.06, 8.61], duration: 14 },
     'en/dec-21': { cues: [5.55, 10.72], duration: 16.84 },
     'en/dec-22': { cues: [5.12, 10.39], duration: 15.88 },
@@ -600,6 +601,13 @@ window.CalendarData = (function () {
     'en/dec-29': { cues: [4.72, 10.6], duration: 15.12 },
     'en/dec-30': { cues: [5.02, 11.3], duration: 16.28 },
     'en/home': { cues: [3.5, 7.21], duration: 12.12 },
+    'en/jan-01': { cues: [5.18, 10.55], duration: 15.52 },
+    'en/jan-02': { cues: [6.16, 12.59], duration: 17.56 },
+    'en/jan-04': { cues: [5.3, 10.51, 18.1], duration: 22.49 },
+    'en/jan-daycare': { cues: [4.54, 9.32], duration: 14.29 },
+    'en/jan-mon': { cues: [4.54, 9.32, 16.92], duration: 21.3 },
+    'en/jan-sat': { cues: [4.25, 9.21, 16.29], duration: 21.26 },
+    'ja/dec-16': { cues: [2.26, 8.77], duration: 12.78 },
     'ja/dec-17': { cues: [1.6, 8.03], duration: 11.32 },
     'ja/dec-21': { cues: [4.4, 11.02], duration: 15.6 },
     'ja/dec-22': { cues: [4.03, 10.13], duration: 16.56 },
@@ -612,6 +620,12 @@ window.CalendarData = (function () {
     'ja/dec-29': { cues: [4.0, 10.98], duration: 14.4 },
     'ja/dec-30': { cues: [4.62, 11.51], duration: 16.24 },
     'ja/home': { cues: [3.95, 7.28], duration: 11.36 },
+    'ja/jan-01': { cues: [5.83, 11.55], duration: 16.1 },
+    'ja/jan-02': { cues: [6.43, 12.46], duration: 17.0 },
+    'ja/jan-04': { cues: [5.72, 10.89, 17.61], duration: 22.37 },
+    'ja/jan-daycare': { cues: [4.64, 9.74], duration: 14.29 },
+    'ja/jan-mon': { cues: [4.64, 9.74, 16.47], duration: 21.22 },
+    'ja/jan-sat': { cues: [4.7, 10.93, 17.08], duration: 21.63 },
   };
 
   function getMonth(monthId = DEFAULT_MONTH_ID) {

@@ -242,12 +242,16 @@
     const plan = Data.getDayPlan(day, monthId);
     const t = Data.I18N[state.lang];
     const status = Data.getDayStatus(day, state.today, monthId);
+    const weekday = Data.getWeekdayIndex(day, monthId); // 0=Mon..4=Fri, 5=Sat, 6=Sun
     const hasIcons = plan.icons.length > 0;
     const placeName = Data.getPlaceName(state.lang, plan.sleep);
 
     const ariaLabel = `${t.openDay(day, monthId)}${status === 'today' ? `, ${t.today}` : ''}. ${t.sleepAt}: ${placeName}`;
 
     const btnClasses = ['grid-cell', 'day-btn'];
+    if (weekday === 4) btnClasses.push('day-btn--fri');
+    else if (weekday === 5) btnClasses.push('day-btn--sat');
+    else if (weekday === 6) btnClasses.push('day-btn--sun');
     if (plan.special) btnClasses.push('day-btn--xmas');
     else if (hasIcons) btnClasses.push('day-btn--plan');
     if (status === 'today') btnClasses.push('day-btn--today', 'a-today');
@@ -298,7 +302,16 @@
     const nextMonthId = Data.getAdjacentMonthId(monthId, 1);
 
     const weekdaysHtml = t.weekdays
-      .map((name, i) => `<div class="weekday-cell ${WEEKDAY_BG[i % 3]}">${Art.esc(name)}</div>`)
+      .map((name, i) => {
+        let bgClass = WEEKDAY_BG[i % 3];
+        if (theme === 'january') {
+          if (i === 5) bgClass = 'bg-day-sat';
+          else if (i === 6) bgClass = 'bg-day-sun';
+          else bgClass = 'bg-day-weekday';
+        }
+        const extra = i === 4 ? ' weekday-cell--fri' : '';
+        return `<div class="weekday-cell ${bgClass}${extra}">${Art.esc(name)}</div>`;
+      })
       .join('');
 
     let langTogglePlaced = false;

@@ -25,7 +25,12 @@
   --day-red: oklch(85% 0.07 25);
   --day-green: oklch(88% 0.05 165);
   --day-cream: oklch(93% 0.07 92);
-  --plan: oklch(96.5% 0.03 92);
+  --day-weekday-hdr: oklch(92% 0.05 92);
+  --day-sat-hdr: oklch(86% 0.055 225);
+  --day-sun-hdr: oklch(87% 0.065 22);
+  --plan: oklch(96.5% 0.038 92);
+  --day-sat-bg: oklch(93.5% 0.035 220);
+  --day-sun-bg: oklch(98.5% 0.014 20);
   --xmas: oklch(90% 0.06 25);
   --gold: oklch(84% 0.13 88);
 
@@ -313,6 +318,13 @@ button:focus-visible {
 .bg-day-red { background-color: var(--day-red); }
 .bg-day-green { background-color: var(--day-green); }
 .bg-day-cream { background-color: var(--day-cream); }
+.bg-day-weekday { background-color: var(--day-weekday-hdr); }
+.bg-day-sat { background-color: var(--day-sat-hdr); color: var(--art-blue); }
+.bg-day-sun { background-color: var(--day-sun-hdr); color: var(--art-red-dark); }
+
+.weekday-cell--fri {
+  border-right-width: 3px;
+}
 
 .calendar-grid {
   display: grid;
@@ -383,8 +395,32 @@ button:focus-visible {
   transform: scale(0.95);
 }
 
+.day-btn--fri {
+  border-right-width: 3px;
+}
+
 .day-btn--plan {
   background-color: var(--plan);
+}
+
+.day-btn--sat {
+  background-color: var(--day-sat-bg);
+}
+
+.day-btn--sat .day-num {
+  color: var(--art-blue);
+}
+
+.day-btn--sun {
+  background-color: var(--day-sun-bg);
+}
+
+.day-btn--sun.day-btn--plan {
+  background-color: var(--plan);
+}
+
+.day-btn--sun .day-num {
+  color: var(--art-red-dark);
 }
 
 .day-btn--xmas {
