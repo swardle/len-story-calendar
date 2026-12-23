@@ -159,7 +159,11 @@ window.CalendarArt = (function () {
     const { hair, style } = look;
     let backHair = '';
     if (style === 'long') {
-      backHair = `<path d="M-24,-4 Q-28,37 -14,33 L14,33 Q28,37 24,-4Z" fill="${hair}" stroke="none"/>`;
+      backHair = `<g fill="${hair}" stroke="none">
+        <path d="M-24,-6 Q-28,16 -24,35 Q-17,37 -14,26 Q-13,12 -16,-4Z"/>
+        <path d="M24,-6 Q28,16 24,35 Q17,37 14,26 Q13,12 16,-4Z"/>
+        <path d="M-23,-4 Q-23,-26 0,-26 Q23,-26 23,-4Z"/>
+      </g>`;
     } else if (style === 'bob') {
       backHair = `<path d="M-25,-3 Q-27,19 -17,22 Q-12,21 -12,15 L12,15 Q12,21 17,22 Q27,19 25,-3 Q24,-26 0,-26 Q-24,-26 -25,-3Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'wavyBob') {
@@ -182,6 +186,8 @@ window.CalendarArt = (function () {
       frontHair = `<g fill="${hair}" stroke="none">${[-18, -9, 0, 9, 18]
         .map((cx) => `<circle cx="${cx}" cy="${-18 + Math.abs(cx) * 0.35}" r="9"/>`)
         .join('')}</g>`;
+    } else if (style === 'long') {
+      frontHair = `<path d="M-23,-3 Q-22,-27 0,-26 Q22,-27 23,-3 Q16,-13 3,-17 Q-5,-13 -23,-3Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'bob') {
       frontHair = `<path d="M-24,-2 Q-23,-27 0,-26 Q23,-27 24,-2 Q16,-11 1,-16 Q-1,-17 -1,-16 Q-16,-11 -24,-2Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'wavyBob') {
