@@ -4,21 +4,22 @@
    with HTTP Range support so cached MP3s play offline on iOS Safari & Chrome.
    ========================================================================== */
 
-const CACHE_NAME = 'len-calendar-v12';
+const CACHE_NAME = 'len-calendar-v13';
+const ASSET_VER = 'v13';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=12',
+  `./styles.css?v=${ASSET_VER}`,
   './favicon.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './js/data.js?v=12',
-  './js/art.js?v=12',
-  './js/audio.js?v=12',
-  './js/app.js?v=12',
+  `./js/data.js?v=${ASSET_VER}`,
+  `./js/art.js?v=${ASSET_VER}`,
+  `./js/audio.js?v=${ASSET_VER}`,
+  `./js/app.js?v=${ASSET_VER}`,
 ];
 
 const AUDIO_CLIPS = [
@@ -44,15 +45,17 @@ const AUDIO_CLIPS = [
 ];
 
 const AUDIO_ASSETS = ['en', 'ja'].flatMap((lang) =>
-  AUDIO_CLIPS.map((clip) => `./audio/${lang}/${clip}.mp3`)
+  AUDIO_CLIPS.map((clip) => `./audio/${lang}/${clip}.mp3?v=${ASSET_VER}`)
 );
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
+      await cache.addAll(CORE_ASSETS.map((url) => new Request(url, { cache: 'no-cache' })));
       // Pre-cache all voiceovers without failing install if a clip is missing
-      await Promise.allSettled(AUDIO_ASSETS.map((url) => cache.add(url)));
+      await Promise.allSettled(
+        AUDIO_ASSETS.map((url) => cache.add(new Request(url, { cache: 'no-cache' })))
+      );
       await self.skipWaiting();
     })
   );

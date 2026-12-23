@@ -46,9 +46,9 @@ window.CalendarArt = (function () {
   };
 
   const CHARACTERS = {
-    len: { kid: true, skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'tuft', shirt: C_PAL.red, pants: C_PAL.blue },
-    mom: { skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'long', shirt: C_PAL.green },
-    dad: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.blue },
+    len: { kid: true, skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bangs', shirt: C_PAL.red, pants: C_PAL.blue },
+    mom: { skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bob', shirt: C_PAL.green },
+    dad: { skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'wavyPart', shirt: C_PAL.blue, glasses: 'square', stubble: true },
     grandma: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'bun', shirt: C_PAL.purple, glasses: true },
     grandpa: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'bald', shirt: C_PAL.teal, glasses: true },
     nana: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'curly', shirt: C_PAL.pink },
@@ -160,6 +160,8 @@ window.CalendarArt = (function () {
     let backHair = '';
     if (style === 'long') {
       backHair = `<path d="M-24,-4 Q-28,37 -14,33 L14,33 Q28,37 24,-4Z" fill="${hair}" stroke="none"/>`;
+    } else if (style === 'bob') {
+      backHair = `<path d="M-25,-3 Q-27,19 -17,22 Q-12,21 -12,15 L12,15 Q12,21 17,22 Q27,19 25,-3 Q24,-26 0,-26 Q-24,-26 -25,-3Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'pony') {
       backHair = `<path d="M17,-12 Q43,-8 33,31 Q25,23 19,4Z" fill="${hair}" stroke="none"/>`;
     }
@@ -172,11 +174,21 @@ window.CalendarArt = (function () {
       frontHair = `<g fill="${hair}" stroke="none">${[-18, -9, 0, 9, 18]
         .map((cx) => `<circle cx="${cx}" cy="${-18 + Math.abs(cx) * 0.35}" r="9"/>`)
         .join('')}</g>`;
+    } else if (style === 'bob') {
+      frontHair = `<path d="M-24,-2 Q-23,-27 0,-26 Q23,-27 24,-2 Q16,-11 1,-16 Q-1,-17 -1,-16 Q-16,-11 -24,-2Z" fill="${hair}" stroke="none"/>`;
+    } else if (style === 'bangs') {
+      frontHair = `<path d="M-22,1 Q-24,-27 0,-26 Q24,-27 22,1 Q19,1 18,-7 Q8,-9 0,-8 Q-8,-9 -18,-7 Q-19,1 -22,1Z" fill="${hair}" stroke="none"/>`;
+    } else if (style === 'wavyPart') {
+      frontHair = `<path d="M-23,-1 Q-25,-26 -3,-26 Q18,-28 24,-10 Q25,-2 21,2 Q19,-11 8,-15 Q-1,-11 -10,-14 Q-18,-10 -21,2 Q-23,1 -23,-1Z" fill="${hair}" stroke="none"/>`;
     } else {
       frontHair = `<path d="M-22,-2 Q-24,-28 0,-26 Q24,-28 22,-2 Q16,-13 8,-14 Q0,-10 -22,-2Z" fill="${hair}" stroke="none"/>`;
     }
 
     const tuft = style === 'tuft' ? `<path d="M-3,-25 Q2,-39 9,-27" fill="${hair}" stroke="none"/>` : '';
+
+    const stubble = look.stubble
+      ? `<path d="M-15,9 Q-13,22 0,22 Q13,22 15,9 Q9,16 0,16 Q-9,16 -15,9Z" fill="${C_PAL.hairGray}" opacity="0.58"/>`
+      : '';
 
     const face = asleep
       ? `<path d="M-12,1 Q-8,5 -4,1" fill="none" ${inkStroke(2.5)}/>
@@ -186,18 +198,25 @@ window.CalendarArt = (function () {
          <circle cx="8" cy="1" r="2.8" fill="${C_PAL.ink}"/>
          <path d="M-7,9 Q0,17 7,9" fill="none" ${inkStroke(2.5)}/>`;
 
-    const glasses = look.glasses
-      ? `<g fill="none" ${inkStroke(2)}>
+    let glasses = '';
+    if (look.glasses === 'square') {
+      glasses = `<g fill="none" ${inkStroke(2.2)}>
+           <rect x="-15" y="-4.5" width="13" height="10.5" rx="3.2"/>
+           <rect x="2" y="-4.5" width="13" height="10.5" rx="3.2"/>
+           <line x1="-2" y1="0.5" x2="2" y2="0.5"/>
+         </g>`;
+    } else if (look.glasses) {
+      glasses = `<g fill="none" ${inkStroke(2)}>
            <circle cx="-8" cy="1" r="6.5"/>
            <circle cx="8" cy="1" r="6.5"/>
            <line x1="-1.5" y1="1" x2="1.5" y2="1"/>
-         </g>`
-      : '';
+         </g>`;
+    }
 
     return `<g>
       ${backHair}${bun}
       <circle r="${HEAD_R}" fill="${look.skin}" stroke="none"/>
-      ${frontHair}${tuft}${face}
+      ${stubble}${frontHair}${tuft}${face}
       <circle cx="-14" cy="8" r="4.5" fill="${C_PAL.pink}" opacity="0.75"/>
       <circle cx="14" cy="8" r="4.5" fill="${C_PAL.pink}" opacity="0.75"/>
       ${glasses}

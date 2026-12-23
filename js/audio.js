@@ -115,10 +115,7 @@ window.CalendarAudio = (function () {
       tone(880, 0.32, 0.2, { gain: 0.06 });
     },
     play: () => tone(300, 0, 0.3, { to: 640, gain: 0.07 }),
-    oshogatsu: () => {
-      noise(0, 0.1, 1800, 700, 0.08);
-      arpeggio([523, 587, 659, 784, 1047], 0.11, 'triangle');
-    },
+    oshogatsu: () => arpeggio([523, 587, 659, 784, 1047], 0.11, 'triangle'),
     jpSchool: () => {
       tone(659, 0, 0.45, { gain: 0.06 });
       tone(523, 0.35, 0.45, { gain: 0.06 });
@@ -327,7 +324,7 @@ window.CalendarAudio = (function () {
       };
       audioEl.onerror = fallbackToTimer;
 
-      const nextSrc = `audio/${trackKey}.mp3`;
+      const nextSrc = `audio/${trackKey}.mp3?v=v13`;
       const sameTrack = audioEl.getAttribute('src') === nextSrc;
       if (sameTrack) {
         try {
