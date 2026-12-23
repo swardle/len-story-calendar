@@ -4,8 +4,8 @@
    with HTTP Range support so cached MP3s play offline on iOS Safari & Chrome.
    ========================================================================== */
 
-const CACHE_NAME = 'len-calendar-v14';
-const ASSET_VER = 'v14';
+const CACHE_NAME = 'len-calendar-v15';
+const ASSET_VER = 'v15';
 
 const CORE_ASSETS = [
   './',
@@ -145,13 +145,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network-first (revalidating HTTP cache) with offline fallback
+  // Navigation requests: network-first (using URL string so mode:'navigate' doesn't throw) with offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached = (await cache.match('./index.html')) || (await cache.match('./'));
         try {
-          const network = await fetch(request, { cache: 'no-cache' });
+          const network = await fetch(request.url, { cache: 'no-cache' });
           if (network && network.ok) {
             cache.put('./index.html', network.clone());
           }
@@ -175,7 +175,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         try {
-          const network = await fetch(request, { cache: 'no-cache' });
+          const network = await fetch(request.url, { cache: 'no-cache' });
           if (network && network.ok) {
             cache.put(request, network.clone());
           }
