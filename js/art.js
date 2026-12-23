@@ -49,14 +49,14 @@ window.CalendarArt = (function () {
     len: { kid: true, skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bangs', shirt: C_PAL.red, pants: C_PAL.blue },
     mom: { skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bob', shirt: C_PAL.green },
     dad: { skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'wavyPart', shirt: C_PAL.blue, glasses: 'square', stubble: true },
-    grandma: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'bun', shirt: C_PAL.purple, glasses: true },
-    grandpa: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'bald', shirt: C_PAL.teal, glasses: true },
+    grandma: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'wavyBob', shirt: C_PAL.purple, glasses: 'square' },
+    grandpa: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'smoothBald', shirt: C_PAL.teal, glasses: 'square', beard: true },
     nana: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'curly', shirt: C_PAL.pink },
-    lynne: { skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'pony', shirt: C_PAL.gold },
+    lynne: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'long', shirt: C_PAL.gold },
     friendA: { skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'curly', shirt: C_PAL.orange },
     friendB: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.teal },
     friendC: { skin: C_PAL.skinA, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.purple },
-    uncle: { skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'short', shirt: C_PAL.greenDark },
+    uncle: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'spiky', shirt: C_PAL.greenDark, goatee: true },
     aunt: { skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'bun', shirt: C_PAL.red },
     uncleB: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'short', shirt: C_PAL.orange, glasses: true },
     cousinA: { kid: true, skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'pony', shirt: C_PAL.lavender },
@@ -162,13 +162,21 @@ window.CalendarArt = (function () {
       backHair = `<path d="M-24,-4 Q-28,37 -14,33 L14,33 Q28,37 24,-4Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'bob') {
       backHair = `<path d="M-25,-3 Q-27,19 -17,22 Q-12,21 -12,15 L12,15 Q12,21 17,22 Q27,19 25,-3 Q24,-26 0,-26 Q-24,-26 -25,-3Z" fill="${hair}" stroke="none"/>`;
+    } else if (style === 'wavyBob') {
+      backHair = `<g fill="${hair}" stroke="none">
+        <path d="M-25,-6 Q-28,16 -18,22 Q-12,24 -10,18 L10,18 Q12,24 18,22 Q28,16 25,-6 Q24,-26 0,-26 Q-24,-26 -25,-6Z"/>
+        <circle cx="-23" cy="6" r="6.5"/><circle cx="-20" cy="16" r="6"/>
+        <circle cx="23" cy="6" r="6.5"/><circle cx="20" cy="16" r="6"/>
+      </g>`;
     } else if (style === 'pony') {
       backHair = `<path d="M17,-12 Q43,-8 33,31 Q25,23 19,4Z" fill="${hair}" stroke="none"/>`;
     }
     const bun = style === 'bun' ? `<circle cx="0" cy="-30" r="10" fill="${hair}" stroke="none"/>` : '';
 
     let frontHair = '';
-    if (style === 'bald') {
+    if (style === 'smoothBald') {
+      frontHair = '';
+    } else if (style === 'bald') {
       frontHair = `<circle cx="-21" cy="-3" r="7" fill="${hair}" stroke="none"/><circle cx="${HEAD_R}" cy="-3" r="7" fill="${hair}" stroke="none"/>`;
     } else if (style === 'curly') {
       frontHair = `<g fill="${hair}" stroke="none">${[-18, -9, 0, 9, 18]
@@ -176,19 +184,29 @@ window.CalendarArt = (function () {
         .join('')}</g>`;
     } else if (style === 'bob') {
       frontHair = `<path d="M-24,-2 Q-23,-27 0,-26 Q23,-27 24,-2 Q16,-11 1,-16 Q-1,-17 -1,-16 Q-16,-11 -24,-2Z" fill="${hair}" stroke="none"/>`;
+    } else if (style === 'wavyBob') {
+      frontHair = `<path d="M-23,-3 Q-24,-26 0,-26 Q24,-26 23,-3 Q16,-15 4,-17 Q-4,-15 -14,-15 Q-20,-12 -23,-3Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'bangs') {
       frontHair = `<path d="M-22,1 Q-24,-27 0,-26 Q24,-27 22,1 Q19,1 18,-7 Q8,-9 0,-8 Q-8,-9 -18,-7 Q-19,1 -22,1Z" fill="${hair}" stroke="none"/>`;
     } else if (style === 'wavyPart') {
       frontHair = `<path d="M-23,-1 Q-25,-26 -3,-26 Q18,-28 24,-10 Q25,-2 21,2 Q19,-11 8,-15 Q-1,-11 -10,-14 Q-18,-10 -21,2 Q-23,1 -23,-1Z" fill="${hair}" stroke="none"/>`;
+    } else if (style === 'spiky') {
+      frontHair = `<path d="M-20,-6 L-18,-23 L-11,-18 L-6,-28 L0,-20 L6,-29 L12,-19 L18,-23 L20,-6 Q14,-15 0,-15 Q-14,-15 -20,-6Z" fill="${hair}" stroke="none"/>`;
     } else {
       frontHair = `<path d="M-22,-2 Q-24,-28 0,-26 Q24,-28 22,-2 Q16,-13 8,-14 Q0,-10 -22,-2Z" fill="${hair}" stroke="none"/>`;
     }
 
     const tuft = style === 'tuft' ? `<path d="M-3,-25 Q2,-39 9,-27" fill="${hair}" stroke="none"/>` : '';
 
-    const stubble = look.stubble
-      ? `<path d="M-15,9 Q-13,22 0,22 Q13,22 15,9 Q9,16 0,16 Q-9,16 -15,9Z" fill="${C_PAL.hairGray}" opacity="0.58"/>`
-      : '';
+    let facialHair = '';
+    if (look.beard) {
+      facialHair = `<path d="M-19,4 Q-20,23 0,24 Q20,23 19,4 Q14,9 9,7 Q0,4 -9,7 Q-14,9 -19,4Z" fill="${C_PAL.hairWhite}" stroke="none"/>
+        <path d="M-19,4 Q-20,23 0,24 Q20,23 19,4 Q14,12 0,13 Q-14,12 -19,4Z" fill="${C_PAL.hairGray}" opacity="0.35"/>`;
+    } else if (look.goatee) {
+      facialHair = `<path d="M-11,10 Q-10,23 0,23 Q10,23 11,10 Q6,15 0,15 Q-6,15 -11,10Z" fill="${C_PAL.hairGray}" opacity="0.88"/>`;
+    } else if (look.stubble) {
+      facialHair = `<path d="M-15,9 Q-13,22 0,22 Q13,22 15,9 Q9,16 0,16 Q-9,16 -15,9Z" fill="${C_PAL.hairGray}" opacity="0.58"/>`;
+    }
 
     const face = asleep
       ? `<path d="M-12,1 Q-8,5 -4,1" fill="none" ${inkStroke(2.5)}/>
@@ -216,7 +234,7 @@ window.CalendarArt = (function () {
     return `<g>
       ${backHair}${bun}
       <circle r="${HEAD_R}" fill="${look.skin}" stroke="none"/>
-      ${stubble}${frontHair}${tuft}${face}
+      ${facialHair}${frontHair}${tuft}${face}
       <circle cx="-14" cy="8" r="4.5" fill="${C_PAL.pink}" opacity="0.75"/>
       <circle cx="14" cy="8" r="4.5" fill="${C_PAL.pink}" opacity="0.75"/>
       ${glasses}

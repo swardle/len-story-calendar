@@ -324,7 +324,7 @@ window.CalendarAudio = (function () {
       };
       audioEl.onerror = fallbackToTimer;
 
-      const nextSrc = `audio/${trackKey}.mp3?v=v13`;
+      const nextSrc = `audio/${trackKey}.mp3?v=v14`;
       const sameTrack = audioEl.getAttribute('src') === nextSrc;
       if (sameTrack) {
         try {
