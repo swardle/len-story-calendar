@@ -57,6 +57,10 @@ window.CalendarArt = (function () {
     friendB: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.teal },
     friendC: { skin: C_PAL.skinA, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.purple },
     uncle: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'spiky', shirt: C_PAL.greenDark, goatee: true },
+    connor: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.orange },
+    megan: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.pink },
+    devin: { skin: C_PAL.skinB, hair: C_PAL.hairBlack, style: 'short', shirt: C_PAL.redDark, stubble: true },
+    faith: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'long', shirt: C_PAL.lavender },
     aunt: { skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'bun', shirt: C_PAL.red },
     uncleB: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'short', shirt: C_PAL.orange, glasses: true },
     cousinA: { kid: true, skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'pony', shirt: C_PAL.lavender },
@@ -988,8 +992,8 @@ window.CalendarArt = (function () {
     const sparkles = [[250, 110], [420, 90], [560, 130], [700, 100]]
       .map(([x, y], i) => placeGroup({ x, y, anim: 'a-twinkle', delay: i * 0.3 }, svgSparkle(13)))
       .join('');
-    const backRow = ['grandpa', 'grandma', 'nana', 'lynne', 'uncle', 'aunt', 'uncleB']
-      .map((who, i) => svgActor({ who, x: 300 + i * 78, y: 424, s: 1.25, wave: i % 3 === 1, cheer: i % 3 === 2 }))
+    const backRow = ['grandpa', 'grandma', 'uncle', 'lynne', 'connor', 'devin']
+      .map((who, i) => svgActor({ who, x: 295 + i * 90, y: 422, s: 1.22, wave: i % 3 === 1, cheer: i % 3 === 2 }))
       .join('');
     return `
       ${bgRoom(C_PAL.cream)}
@@ -998,11 +1002,11 @@ window.CalendarArt = (function () {
       ${sparkles}
       ${placeGroup({ x: 120, y: 446, s: 1.95 }, svgTree(true))}
       ${backRow}
-      ${svgActor({ who: 'dad', x: 350, y: 486, s: 1.35 })}
-      ${svgActor({ who: 'mom', x: 545, y: 486, s: 1.35, wave: true })}
-      ${svgActor({ who: 'cousinA', x: 635, y: 488, s: 1.35, cheer: true, bounce: true, delay: 0.25 })}
-      ${svgActor({ who: 'cousinB', x: 720, y: 488, s: 1.35, wave: true })}
-      ${svgActor({ who: 'len', x: 448, y: 488, s: 1.45, hat: 'santa', cheer: true, bounce: true })}
+      ${svgActor({ who: 'dad', x: 340, y: 486, s: 1.35 })}
+      ${svgActor({ who: 'mom', x: 520, y: 486, s: 1.35, wave: true })}
+      ${svgActor({ who: 'megan', x: 615, y: 486, s: 1.35, wave: true })}
+      ${svgActor({ who: 'faith', x: 710, y: 486, s: 1.35, cheer: true, delay: 0.25 })}
+      ${svgActor({ who: 'len', x: 430, y: 488, s: 1.45, hat: 'santa', cheer: true, bounce: true })}
       ${placeGroup({ x: 60, y: 486, s: 1.1, anim: 'a-pop', delay: 0.4 }, svgGift({ box: C_PAL.green, ribbon: C_PAL.gold }))}
       ${placeGroup({ x: 205, y: 490, s: 1.25, anim: 'a-pop', delay: 0.8 }, svgGift({ dots: true }))}
       ${placeGroup({ x: 268, y: 492, s: 0.85, anim: 'a-pop', delay: 1.2 }, svgGift({ box: C_PAL.red, ribbon: C_PAL.white }))}

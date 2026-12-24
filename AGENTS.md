@@ -41,6 +41,10 @@ Keep these likenesses consistent across all scenes:
 | `grandpa` | Canadian Grandad (Ray) | `hairWhite`, `style: 'smoothBald'` (smooth bald head) | `skinB`, `teal` shirt | `glasses: 'square'`, `beard: true` |
 | `lynne` | Auntie Lynne | `hairBrown`, `style: 'long'` (sleek long dark-brown hair, open neck) | `skinB`, `gold` shirt | — |
 | `uncle` | Uncle Troy | `hairGray`, `style: 'spiky'` (short spiky silver-gray hair) | `skinB`, `greenDark` shirt | `goatee: true` |
+| `connor` | Connor (Lynne & Troy's son) | `hairBrown`, `style: 'short'` (short neat brown hair) | `skinB`, `orange` shirt | — |
+| `megan` | Megan (Connor's partner) | `hairBlond`, `style: 'long'` (long blonde hair, open neck) | `skinB`, `pink` shirt | — |
+| `devin` | Devin (Lynne & Troy's son) | `hairBlack`, `style: 'short'` (short dark hair) | `skinB`, `redDark` shirt | `stubble: true` |
+| `faith` | Faith (Devin's partner) | `hairBrown`, `style: 'long'` (long dark-brown hair, open neck) | `skinB`, `lavender` shirt | — |
 | `otto` | Oto-chan (オトちゃん) | `hairBlack`, `style: 'short'` | `skinA`, `teal` shirt | Spelling is **Oto-chan / オトちゃん** (not オット) |
 | `riona` | Riona (リオナ) | `hairBlack`, `style: 'pony'` | `skinA`, `pink` shirt | `kid: true` |
 | `ikki` | Ikki (イッキ) | `hairBlack`, `style: 'short'` | `skinA`, `orange` shirt | `kid: true` |
