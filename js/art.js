@@ -48,18 +48,18 @@ window.CalendarArt = (function () {
   const CHARACTERS = {
     len: { kid: true, skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bangs', shirt: C_PAL.red, pants: C_PAL.blue },
     mom: { skin: C_PAL.skinA, hair: C_PAL.hairBlack, style: 'bob', shirt: C_PAL.green },
-    dad: { skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'wavyPart', shirt: C_PAL.blue, glasses: 'square', stubble: true },
-    grandma: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'wavyBob', shirt: C_PAL.purple, glasses: 'square' },
-    grandpa: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'smoothBald', shirt: C_PAL.teal, glasses: 'square', beard: true },
-    nana: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'curly', shirt: C_PAL.pink },
-    lynne: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'long', shirt: C_PAL.gold },
+    dad: { skin: C_PAL.skinB, hair: C_PAL.hairAuburn, style: 'wavyPart', shirt: C_PAL.blue, glasses: 'square', stubble: true, build: 'tallest' },
+    grandma: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'wavyBob', shirt: C_PAL.purple, glasses: 'square', build: 'petite' },
+    grandpa: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'smoothBald', shirt: C_PAL.teal, glasses: 'square', beard: true, build: 'tall' },
+    nana: { skin: C_PAL.skinB, hair: C_PAL.hairWhite, style: 'curly', shirt: C_PAL.pink, build: 'petite' },
+    lynne: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'long', shirt: C_PAL.gold, build: 'petite' },
     friendA: { skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'curly', shirt: C_PAL.orange },
     friendB: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.teal },
     friendC: { skin: C_PAL.skinA, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.purple },
-    uncle: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'spiky', shirt: C_PAL.greenDark, goatee: true },
-    connor: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.orange },
-    megan: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.pink },
-    devin: { skin: C_PAL.skinB, hair: C_PAL.hairBlack, style: 'short', shirt: C_PAL.redDark, stubble: true },
+    uncle: { skin: C_PAL.skinB, hair: C_PAL.hairGray, style: 'spiky', shirt: C_PAL.greenDark, goatee: true, build: 'tall' },
+    connor: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'short', shirt: C_PAL.orange, build: 'tall' },
+    megan: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'long', shirt: C_PAL.pink, build: 'petite' },
+    devin: { skin: C_PAL.skinB, hair: C_PAL.hairBlack, style: 'short', shirt: C_PAL.redDark, stubble: true, build: 'tall' },
     faith: { skin: C_PAL.skinB, hair: C_PAL.hairBrown, style: 'long', shirt: C_PAL.lavender },
     aunt: { skin: C_PAL.skinC, hair: C_PAL.hairBlack, style: 'bun', shirt: C_PAL.red },
     uncleB: { skin: C_PAL.skinB, hair: C_PAL.hairBlond, style: 'short', shirt: C_PAL.orange, glasses: true },
@@ -259,8 +259,27 @@ window.CalendarArt = (function () {
   }
 
   function svgPerson({ look, wave = false, cheer = false, hat = '', backpack = false }) {
-    const bodyH = look.kid ? 36 : 58;
-    const halfW = look.kid ? 15 : 18;
+    let bodyH = 58;
+    let legH = 15;
+    let halfW = 17.5;
+    if (look.kid) {
+      bodyH = 36;
+      legH = 12;
+      halfW = 15;
+    } else if (look.build === 'tallest') {
+      bodyH = 75;
+      legH = 22;
+      halfW = 20.5;
+    } else if (look.build === 'tall') {
+      bodyH = 70;
+      legH = 20;
+      halfW = 20;
+    } else if (look.build === 'petite') {
+      bodyH = 54;
+      legH = 14;
+      halfW = 17;
+    }
+    const shirtBottom = -(legH - 2);
     const headY = -(bodyH + HEAD_R - 5);
     const armY = -bodyH + 13;
     const pants = look.pants || C_PAL.hairBlack;
@@ -293,11 +312,11 @@ window.CalendarArt = (function () {
 
     return `<g>
       ${packSvg}
-      <rect x="${-halfW + 3}" y="-14" width="${halfW - 5}" height="14" rx="4" fill="${pants}" stroke="none"/>
-      <rect x="2" y="-14" width="${halfW - 5}" height="14" rx="4" fill="${pants}" stroke="none"/>
+      <rect x="${-halfW + 3}" y="${-legH}" width="${halfW - 5}" height="${legH}" rx="4" fill="${pants}" stroke="none"/>
+      <rect x="2" y="${-legH}" width="${halfW - 5}" height="${legH}" rx="4" fill="${pants}" stroke="none"/>
       ${leftArm}
       ${rightArm}
-      <path d="M${-halfW},-12 L${-halfW},${-bodyH + 14} Q${-halfW},${-bodyH} 0,${-bodyH} Q${halfW},${-bodyH} ${halfW},${-bodyH + 14} L${halfW},-12 Q${halfW},-8 ${halfW - 4},-8 L${-halfW + 4},-8 Q${-halfW},-8 ${-halfW},-12Z" fill="${look.shirt}" stroke="none"/>
+      <path d="M${-halfW},${shirtBottom} L${-halfW},${-bodyH + 14} Q${-halfW},${-bodyH} 0,${-bodyH} Q${halfW},${-bodyH} ${halfW},${-bodyH + 14} L${halfW},${shirtBottom} Q${halfW},${shirtBottom + 4} ${halfW - 4},${shirtBottom + 4} L${-halfW + 4},${shirtBottom + 4} Q${-halfW},${shirtBottom + 4} ${-halfW},${shirtBottom}Z" fill="${look.shirt}" stroke="none"/>
       <g transform="translate(0 ${headY})">${svgHead(look)}${hatSvg}</g>
     </g>`;
   }
@@ -992,8 +1011,14 @@ window.CalendarArt = (function () {
     const sparkles = [[250, 110], [420, 90], [560, 130], [700, 100]]
       .map(([x, y], i) => placeGroup({ x, y, anim: 'a-twinkle', delay: i * 0.3 }, svgSparkle(13)))
       .join('');
-    const backRow = ['grandpa', 'grandma', 'uncle', 'lynne', 'connor', 'devin']
-      .map((who, i) => svgActor({ who, x: 295 + i * 90, y: 422, s: 1.22, wave: i % 3 === 1, cheer: i % 3 === 2 }))
+    const backRow = [
+      { who: 'grandpa', x: 305 },
+      { who: 'dad', x: 418 },
+      { who: 'uncle', x: 535, wave: true },
+      { who: 'connor', x: 635, wave: true },
+      { who: 'devin', x: 735, cheer: true },
+    ]
+      .map((p) => svgActor({ ...p, y: 450, s: 1.32 }))
       .join('');
     return `
       ${bgRoom(C_PAL.cream)}
@@ -1002,14 +1027,15 @@ window.CalendarArt = (function () {
       ${sparkles}
       ${placeGroup({ x: 120, y: 446, s: 1.95 }, svgTree(true))}
       ${backRow}
-      ${svgActor({ who: 'dad', x: 340, y: 486, s: 1.35 })}
-      ${svgActor({ who: 'mom', x: 520, y: 486, s: 1.35, wave: true })}
-      ${svgActor({ who: 'megan', x: 615, y: 486, s: 1.35, wave: true })}
-      ${svgActor({ who: 'faith', x: 710, y: 486, s: 1.35, cheer: true, delay: 0.25 })}
-      ${svgActor({ who: 'len', x: 430, y: 488, s: 1.45, hat: 'santa', cheer: true, bounce: true })}
-      ${placeGroup({ x: 60, y: 486, s: 1.1, anim: 'a-pop', delay: 0.4 }, svgGift({ box: C_PAL.green, ribbon: C_PAL.gold }))}
-      ${placeGroup({ x: 205, y: 490, s: 1.25, anim: 'a-pop', delay: 0.8 }, svgGift({ dots: true }))}
-      ${placeGroup({ x: 268, y: 492, s: 0.85, anim: 'a-pop', delay: 1.2 }, svgGift({ box: C_PAL.red, ribbon: C_PAL.white }))}
+      ${svgActor({ who: 'grandma', x: 295, y: 486, s: 1.24, wave: true })}
+      ${svgActor({ who: 'mom', x: 462, y: 486, s: 1.24, wave: true })}
+      ${svgActor({ who: 'lynne', x: 550, y: 486, s: 1.24 })}
+      ${svgActor({ who: 'megan', x: 640, y: 486, s: 1.24, wave: true })}
+      ${svgActor({ who: 'faith', x: 730, y: 486, s: 1.24, cheer: true, delay: 0.25 })}
+      ${svgActor({ who: 'len', x: 380, y: 488, s: 1.22, hat: 'santa', cheer: true, bounce: true })}
+      ${placeGroup({ x: 58, y: 486, s: 1.1, anim: 'a-pop', delay: 0.4 }, svgGift({ box: C_PAL.green, ribbon: C_PAL.gold }))}
+      ${placeGroup({ x: 192, y: 490, s: 1.18, anim: 'a-pop', delay: 0.8 }, svgGift({ dots: true }))}
+      ${placeGroup({ x: 245, y: 492, s: 0.78, anim: 'a-pop', delay: 1.2 }, svgGift({ box: C_PAL.red, ribbon: C_PAL.white }))}
     `;
   }
 

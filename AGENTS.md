@@ -54,7 +54,7 @@ Keep these likenesses consistent across all scenes:
 - **`style`:** `'bangs'`, `'bob'`, `'wavyBob'`, `'long'`, `'pony'`, `'bun'`, `'curly'`, `'wavyPart'`, `'spiky'`, `'smoothBald'`, `'bald'`, `'tuft'`, `'short'` (default).
 - **`glasses`:** `'square'` (rounded rectangular frames) or `true` (round frames).
 - **Facial hair:** `beard: true` (full white/silver beard), `goatee: true` (neat gray goatee), `stubble: true` (subtle light chin stubble).
-- **Size:** `kid: true` draws a shorter child body (`bodyH = 36` vs `58` for adults).
+- **Size & height:** `kid: true` draws a shorter child body (`bodyH = 36`), and `build` supports `'tallest'` (`dad`, `bodyH = 75`), `'tall'` (`grandpa`, `uncle`, `connor`, `devin`, `bodyH = 70`), `'petite'` (`grandma`, `lynne`, `megan`, `bodyH = 54`), or default (`bodyH = 58`).
 - **`svgPerson()` pose props:** `{ look, wave, cheer, hat, backpack }` (e.g., `hat: 'santa'`, `hat: 'chef'`, `hat: 'winter'`).
 
 ---
